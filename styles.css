@@ -364,6 +364,11 @@ a { color: inherit; }
   color: var(--muted);
   max-width: 560px;
 }
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -396,11 +401,9 @@ a { color: inherit; }
   }
   .nav {
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
     gap: 6px;
     padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
   }
   .nav a { min-height: 44px; padding: 6px 12px; font-size: 15px; }
   .hero { padding: 36px 0 36px; }
