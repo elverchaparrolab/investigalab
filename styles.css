@@ -9,7 +9,7 @@
   --green: #2E6B47;
   --blue-lab: #165A8A;
   --border: #D8D4CC;
-  --serif: "Cormorant Garamond", "Alegreya", Georgia, serif;
+  --serif: "Alegreya", Georgia, serif;
   --sans: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
@@ -382,6 +382,85 @@ a { color: inherit; }
   font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid var(--border);
+}
+
+/* Página Presentación y Libro de Identidad */
+.crumb {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.crumb a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.brand-box {
+  border-radius: 10px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.brand-box.light {
+  background: #FFFFFF;
+  color: #17181A;
+}
+.brand-box.dark {
+  background: #17181A;
+  color: #F4F2ED;
+  border-color: #2C2D30;
+}
+.brand-box img {
+  max-width: 280px;
+  height: auto;
+  display: block;
+}
+.brand-box small {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.swatch {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.swatch-color {
+  height: 64px;
+}
+.swatch-meta {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.swatch-meta strong {
+  display: block;
+  font-size: 14px;
+}
+.swatch-meta span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .audience-grid, .brand-grid { grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 960px) {
