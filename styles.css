@@ -245,47 +245,65 @@ a { color: inherit; }
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  gap: 8px 40px;
 }
 .cards-3 {
   grid-template-columns: repeat(3, 1fr);
 }
+/* Tarjetas como entradas de índice editorial: filete fino superior, sin caja,
+   sin sombra ni esquinas. El color del laboratorio solo marca el punto del rótulo. */
 .card {
+  --lab: var(--ink);
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--ink);
-  border-radius: 10px;
-  padding: 22px 24px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 16px 0 28px;
+  color: var(--ink);
   text-decoration: none;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(23, 24, 26, 0.08);
-}
-.card.c-ia { border-left-color: var(--blue-lab); }
-.card.c-fen { border-left-color: #C95B4A; }
-.card.c-tf { border-left-color: #7D8C16; }
-.card.c-acd { border-left-color: #217A68; }
-.card.c-riz { border-left-color: #5E4FA2; }
-.card.c-mod { border-left-color: #A87600; }
+.card.c-ia { --lab: var(--blue-lab); }
+.card.c-fen { --lab: #C95B4A; }
+.card.c-tf { --lab: #7D8C16; }
+.card.c-acd { --lab: #217A68; }
+.card.c-riz { --lab: #5E4FA2; }
+.card.c-mod { --lab: #A87600; }
 
 .card-kicker {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
+}
+.card-kicker::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lab);
+  transform: translateY(-1px);
 }
 .card h4 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s ease;
 }
 .card p {
   margin: 0;
@@ -297,12 +315,38 @@ a { color: inherit; }
 .card-link {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  align-self: flex-start;
+  min-height: 0;
+  padding: 6px 0 2px;
+}
+/* Área clicable completa en tarjetas con enlace interno */
+.card .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+a.card:hover,
+.card:has(.card-link):hover { border-top-color: var(--accent); }
+a.card:hover h4,
+.card:has(.card-link):hover h4 { text-decoration-color: currentColor; }
+a.card:hover .card-link,
+.card:has(.card-link):hover .card-link { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+a.card:focus-visible,
+.card .card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+@supports selector(:has(*)) {
+  .card .card-link:focus-visible { outline: none; }
+  .card:has(.card-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+  }
 }
 
 /* Formación y contacto */
