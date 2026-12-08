@@ -272,6 +272,7 @@ a { color: inherit; }
 .card.c-acd { --lab: #217A68; }
 .card.c-riz { --lab: #5E4FA2; }
 .card.c-mod { --lab: #A87600; }
+.card.c-jef { --lab: #8A3B6B; }
 
 .card-kicker {
   display: flex;
@@ -613,3 +614,53 @@ a.card:focus-visible,
 .cot-nav [hidden] { display: none; }
 .cot-how { margin-top: 56px; }
 .nav a.nav-quote { color: var(--accent); font-weight: 700; }
+
+/* Laboratorio Jefferson: herramienta web */
+.jef-privacidad { border-left: 4px solid var(--accent); background: #FBF4F3; border-radius: 8px; padding: 14px 18px; margin: 0 0 22px; max-width: 860px; }
+.jef-privacidad p { margin: 0; }
+.jef-aviso-js { font-weight: 600; color: var(--accent); }
+.jef-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.jef-resultados { display: grid; gap: 20px; min-width: 0; }
+.jef-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: clamp(16px, 3vw, 24px); min-width: 0; }
+.jef-campos { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 14px; }
+.jef-campo { display: grid; gap: 6px; font-weight: 600; flex: 1 1 220px; min-width: 0; }
+.jef-campo-corto { flex: 0 1 170px; }
+.jef-campo input { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; box-sizing: border-box; min-height: 44px; }
+.jef-etiqueta { display: block; font-weight: 600; margin: 14px 0 8px; }
+.jef-paleta { display: flex; flex-wrap: wrap; gap: 6px; }
+.jef-simbolo { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.jef-simbolo:hover { border-color: var(--accent); background: #FBF4F3; }
+.jef-editor { display: block; width: 100%; box-sizing: border-box; min-height: 280px; resize: vertical; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; line-height: 1.5; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--ink); tab-size: 4; }
+.jef-ayuda { font-size: 0.92em; color: var(--muted); margin: 8px 0 0; }
+.jef-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.jef-btn { cursor: pointer; font-family: inherit; min-height: 44px; padding: 10px 18px; font-size: 15px; }
+.jef-estado { min-height: 1.4em; margin: 12px 0 0; font-weight: 600; }
+.jef-h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 22px; }
+.jef-resumen { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: var(--surface-alt); }
+.jef-resumen.jef-hay-error { background: #FBF4F3; color: var(--accent-dark); }
+.jef-resumen.jef-hay-aviso { background: #FBF6E8; color: #6B4E00; }
+.jef-resumen.jef-ok { background: #EEF5F0; color: var(--green); }
+.jef-hallazgos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 360px; overflow-y: auto; }
+.jef-hallazgos li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 10px; border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; overflow-wrap: anywhere; }
+.jef-hallazgos li.jef-error { border-left-color: var(--accent); }
+.jef-hallazgos li.jef-aviso { border-left-color: #A87600; }
+.jef-tipo { font-weight: 700; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.03em; }
+.jef-error .jef-tipo { color: var(--accent-dark); }
+.jef-aviso .jef-tipo { color: #6B4E00; }
+.jef-ir { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0 2px; min-height: 32px; text-decoration: underline; cursor: pointer; }
+.jef-msg { flex: 1 1 100%; }
+.jef-vista { margin: 0; max-width: 100%; min-height: 120px; max-height: 420px; overflow: auto; white-space: pre; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.5; padding: 12px 14px; background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; }
+.jef-simbolo:focus-visible, .jef-editor:focus-visible, .jef-campo input:focus-visible, .jef-ir:focus-visible, .jef-vista:focus-visible, .jef-btn:focus-visible, .jef-simbolos summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jef-simbolos { margin-top: 24px; }
+.jef-simbolos summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.jef-pasos { margin: 14px 0 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.jef-pasos code, .jef-panel code, .jef-privacidad code { overflow-wrap: anywhere; }
+.jef-alcance td:first-child { white-space: normal; }
+@media (max-width: 960px) {
+  .jef-app { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .jef-btn { flex: 1 1 100%; }
+  .jef-campo-corto { flex: 1 1 100%; }
+  .jef-editor { min-height: 240px; }
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio Jefferson · Investiga Lab</title>
+  <meta name="description" content="Laboratorio abierto para transcripciones con el sistema Jefferson: paleta de símbolos, corrección de pausas, validación de la notación y exportación numerada a Word, texto y tabla para ELAN. Funciona en el navegador, sin subir el texto.">
+  <link rel="canonical" href="https://investigalab.com/laboratorios/jefferson/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Laboratorio Jefferson · Investiga Lab">
+  <meta property="og:description" content="Una transcripción Jefferson revisable en tu navegador: paleta de símbolos, validación de la notación y exportación numerada a Word, texto y ELAN.">
+  <meta property="og:url" content="https://investigalab.com/laboratorios/jefferson/">
+  <meta property="og:site_name" content="Investiga Lab">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://investigalab.com/assets/og-investigalab-v8.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Investiga Lab: formación en investigación y consultoría. Cursos de software especializado, revisión sistemática de literatura, asesoría a procesos de investigación y uso ético de la IA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://investigalab.com/assets/og-investigalab-v8.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../assets/jefferson.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand-link" href="../../" aria-label="Investiga Lab · Inicio">
+        <img src="../../assets/identidad/01-investiga-lab-compacto-color.svg" alt="Investiga Lab">
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="../../presentacion/">Presentación</a>
+        <a href="../../quienes-somos/">Quiénes somos</a>
+        <a href="../" aria-current="page">Laboratorios</a>
+        <a href="../../cajas-de-herramientas/">Cajas de herramientas</a>
+        <a href="../../cursos/">Cursos</a>
+        <a href="https://elverchaparro.com/">Elver Chaparro</a>
+        <a class="nav-quote" href="../../cotizar/">Cotizar</a>
+        <a class="nav-cta" href="https://investigium.github.io/ruta-investigacion-ia/" target="_blank" rel="noopener noreferrer">Ruta con IA ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../../">Inicio</a> / <a href="../">Laboratorios</a> / Jefferson</p>
+        <p class="eyebrow">Análisis de la conversación · Transcripción</p>
+        <h1>Laboratorio Jefferson: una transcripción que se puede analizar</h1>
+        <p class="hero-lead">Pega tu transcripción, completa la notación con la paleta de símbolos, corrige las pausas mal escritas y revisa la notación línea por línea antes de exportarla numerada a Word, texto o una tabla para ELAN. Todo ocurre en tu navegador.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#herramienta">Usar el laboratorio</a>
+          <a class="btn btn-outline" href="#version-local">Transcribir audio en tu equipo</a>
+          <a class="btn btn-outline" href="../../cursos/entrevistas/#taller-jefferson">Ir al taller de transcripción</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="herramienta" aria-labelledby="jef-h-herramienta">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Herramienta</p>
+          <h2 id="jef-h-herramienta">Editor y revisión de la notación</h2>
+          <p>Escribe un turno por línea con la etiqueta del hablante: <code>E: texto</code>. Las líneas sin etiqueta continúan el turno anterior y una línea con solo una pausa, como <code>(1.4)</code>, es un silencio entre turnos. El énfasis se escribe <code>_así_</code> y en Word sale subrayado.</p>
+        </div>
+
+        <div class="jef-privacidad" role="note">
+          <p><strong>Tu texto no sale de este navegador.</strong> La herramienta no envía nada a un servidor ni guarda lo que escribes: al cerrar o recargar la página, el texto se pierde. Aun así, anonimiza nombres, lugares e instituciones antes de pegar una entrevista, y confirma que el consentimiento informado permite procesarla con herramientas digitales.</p>
+        </div>
+
+        <noscript><p class="jef-aviso-js">El editor necesita JavaScript activado en el navegador.</p></noscript>
+
+        <div class="jef-app" id="jef-app">
+          <div class="jef-panel jef-editor-panel">
+            <div class="jef-campos">
+              <label class="jef-campo" for="jef-titulo">Título del documento (opcional)
+                <input type="text" id="jef-titulo" placeholder="Entrevista 03, sesión 1" autocomplete="off">
+              </label>
+              <label class="jef-campo jef-campo-corto" for="jef-ancho">Caracteres por línea
+                <input type="number" id="jef-ancho" min="50" max="100" step="1" value="72" inputmode="numeric">
+              </label>
+            </div>
+
+            <p class="jef-etiqueta" id="jef-paleta-titulo">Paleta de símbolos: inserta en el cursor o envuelve el texto seleccionado.</p>
+            <div class="jef-paleta" id="jef-paleta" role="group" aria-labelledby="jef-paleta-titulo"></div>
+
+            <label class="jef-etiqueta" for="jef-editor">Transcripción</label>
+            <textarea id="jef-editor" class="jef-editor" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="jef-editor-ayuda" placeholder="E: y cuando llegaste (0.6) qué encontraste?&#10;(1.4)&#10;P1: bueno (.) el pa:tio estaba lleno"></textarea>
+            <p class="jef-ayuda" id="jef-editor-ayuda">Si pegas un texto ya numerado, los números de línea se ignoran. Las líneas que empiezan con # también.</p>
+
+            <div class="jef-acciones">
+              <button type="button" class="btn btn-outline jef-btn" id="jef-ejemplo">Cargar ejemplo inventado</button>
+              <button type="button" class="btn btn-outline jef-btn" id="jef-pausas">Corregir pausas</button>
+              <button type="button" class="btn btn-primary jef-btn" id="jef-validar">Validar</button>
+            </div>
+            <p class="jef-estado" id="jef-estado" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="jef-resultados">
+            <div class="jef-panel">
+              <h3 class="jef-h3">Revisión de la notación</h3>
+              <p class="jef-resumen" id="jef-resumen">Pega o escribe una transcripción para revisarla.</p>
+              <ol class="jef-hallazgos" id="jef-hallazgos" aria-label="Errores y avisos por línea"></ol>
+            </div>
+
+            <div class="jef-panel">
+              <h3 class="jef-h3">Vista previa numerada</h3>
+              <pre class="jef-vista" id="jef-vista" tabindex="0" aria-label="Vista previa con líneas numeradas"></pre>
+              <p class="jef-etiqueta">Exportar</p>
+              <div class="jef-acciones">
+                <button type="button" class="btn btn-primary jef-btn" id="jef-exp-docx">Word (.docx)</button>
+                <button type="button" class="btn btn-outline jef-btn" id="jef-exp-txt">Texto (.txt)</button>
+                <button type="button" class="btn btn-outline jef-btn" id="jef-exp-tsv">Tabla para ELAN (.tsv)</button>
+              </div>
+              <p class="jef-ayuda">Los archivos se generan en tu equipo. La tabla <code>.tsv</code> trae una fila por turno con las columnas hablante, inicio, fin, duración y texto; como aquí no hay audio, los tiempos quedan vacíos y ELAN no puede alinear los turnos. El <code>.eaf</code> con tiempos lo genera la <a href="#version-local">versión local</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="jef-simbolos">
+          <summary>Qué registra cada símbolo</summary>
+          <div class="table-wrap">
+            <table class="lead-table symbol-table">
+              <thead><tr><th>Símbolo</th><th>Qué registra</th></tr></thead>
+              <tbody>
+                <tr><td><code>[ ]</code></td><td>Inicio y fin de un solapamiento entre hablantes</td></tr>
+                <tr><td><code>=</code></td><td>Enganche: un turno sigue a otro sin pausa</td></tr>
+                <tr><td><code>(0.5)</code></td><td>Pausa medida en segundos y décimas</td></tr>
+                <tr><td><code>(.)</code></td><td>Micropausa, menor de dos décimas de segundo</td></tr>
+                <tr><td><code>:</code></td><td>Alargamiento del sonido anterior</td></tr>
+                <tr><td><code>↑</code> <code>↓</code></td><td>Subida o bajada marcada de la entonación</td></tr>
+                <tr><td><code>_énfasis_</code></td><td>Énfasis (subrayado en Word)</td></tr>
+                <tr><td><code>°bajo°</code></td><td>Volumen más bajo que el habla que la rodea</td></tr>
+                <tr><td><code>PALABRA</code></td><td>Volumen más alto que el habla que la rodea</td></tr>
+                <tr><td><code>&gt;rápido&lt;</code> <code>&lt;lento&gt;</code></td><td>Habla más rápida o más lenta</td></tr>
+                <tr><td><code>.hh</code> <code>hh</code></td><td>Inspiración y espiración audibles</td></tr>
+                <tr><td><code>( )</code></td><td>Fragmento inaudible o transcripción dudosa</td></tr>
+                <tr><td><code>((comentario))</code></td><td>Comentario del transcriptor: risas, gestos, acciones</td></tr>
+                <tr><td><code>. , ?</code></td><td>Entonación descendente, continuativa y ascendente (no son puntuación)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="version-local" aria-labelledby="jef-h-local">
+      <div class="wrap">
+        <div class="split">
+          <div class="box">
+            <p class="eyebrow">Versión local</p>
+            <h3 id="jef-h-local">Versión local con transcripción automática</h3>
+            <p>El repositorio del laboratorio trae la misma herramienta más la transcripción del audio con Whisper, que corre en tu propio computador: el audio no sale de tu equipo. Mide los silencios y los escribe como <code>(0.5)</code> o <code>(.)</code>, aproxima los solapamientos <code>[ ]</code> cuando cada voz está en su propio canal o archivo y exporta además un <code>.eaf</code> con tiempos y una capa por hablante para seguir en ELAN.</p>
+            <ol class="jef-pasos">
+              <li>Instala Python 3.10, 3.11 o 3.12 y descarga el repositorio.</li>
+              <li>En una terminal, dentro de la carpeta: <code>python3 -m venv .venv</code> y activa el entorno (<code>source .venv/bin/activate</code> en macOS y Linux, <code>.venv\Scripts\activate</code> en Windows).</li>
+              <li><code>pip install -r requirements.txt</code></li>
+              <li><code>python app.py</code> y abre en el navegador la dirección local que aparece en la terminal.</li>
+            </ol>
+            <p class="jef-ayuda">La primera transcripción descarga el modelo de Whisper; después funciona sin conexión.</p>
+            <!-- PENDIENTE: el repositorio aún no está publicado. Verificar que https://github.com/investigium/laboratorio-jefferson exista y sea público antes de publicar esta página. -->
+            <p><a class="btn btn-primary" href="https://github.com/investigium/laboratorio-jefferson" data-pendiente="github" target="_blank" rel="noopener noreferrer">Ver el repositorio en GitHub ↗</a></p>
+          </div>
+          <div class="box">
+            <p class="eyebrow">Cuál usar</p>
+            <h3>Web o local</h3>
+            <p><strong>Esta página</strong> sirve cuando ya tienes la transcripción, hecha a mano o con otra herramienta, y quieres completar la notación, revisarla y exportarla. No necesita instalación.</p>
+            <p><strong>La versión local</strong> sirve cuando partes del audio y quieres que las pausas salgan de los tiempos medidos. Es también la opción para material que no puede pasar por herramientas en línea.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Alcance</p>
+          <h2>Lo que calcula el laboratorio y lo que decides tú</h2>
+          <p>Una transcripción Jefferson es un trabajo de escucha. La herramienta acelera la parte mecánica, pero cada símbolo sigue siendo una decisión de quien investiga.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="lead-table symbol-table jef-alcance">
+            <thead><tr><th>Aspecto</th><th>Cómo se trata</th></tr></thead>
+            <tbody>
+              <tr><td>Pausas <code>(0.5)</code> y <code>(.)</code></td><td>En esta página las escribes tú; “Corregir pausas” arregla formatos como <code>(0,5)</code>, <code>(.5)</code> o <code>(2)</code>. En la versión local se calculan desde los tiempos de Whisper y son aproximadas.</td></tr>
+              <tr><td>Hablantes</td><td>Se leen de la etiqueta al inicio de cada turno, como <code>E:</code> o <code>P1:</code>.</td></tr>
+              <tr><td>Solapamientos <code>[ ]</code></td><td>Los marcas a mano; la vista numerada alinea el <code>[</code> del turno que entra con el del turno anterior.</td></tr>
+              <tr><td>Entonación, volumen, ritmo, alargamientos, risas</td><td>Se marcan escuchando, con la paleta de símbolos.</td></tr>
+              <tr><td>Notación</td><td>El validador revisa la forma de los símbolos, no si el símbolo elegido es el correcto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ref-note">Referencia: Jefferson, G. (2004). Glossary of transcript symbols with an introduction. En G. H. Lerner (Ed.), <em>Conversation analysis: Studies from the first generation</em> (pp. 13-31). John Benjamins. <a href="https://doi.org/10.1075/pbns.125.02jef" target="_blank" rel="noopener">https://doi.org/10.1075/pbns.125.02jef</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="../../assets/identidad/01-investiga-lab-color.svg" alt="Investiga Lab · Investigación cualitativa · Formación">
+        <p class="footer-meta">Iniciativa académica dirigida por <strong>Elver Chaparro Cardozo</strong>. Contenidos abiertos bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../">Todos los laboratorios</a>
+        <a href="../../cursos/entrevistas/">Curso de entrevistas</a>
+        <a href="https://elverchaparro.com/">elverchaparro.com</a>
+        <a href="../../recursos/">Otros recursos del sitio</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
