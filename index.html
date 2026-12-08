@@ -80,6 +80,25 @@
       </div>
     </section>
 
+    <section class="sec sec-alt" id="tendencias">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Herramienta gratuita</p>
+          <h2>Busca la tendencia de tu tema</h2>
+          <p>Escribe tu tema de investigación y mira cuántas publicaciones tiene por año, si crece o decae, quiénes investigan sobre él y cuáles son los textos más citados. Sirve para justificar la pertinencia del tema y para empezar tu revisión de literatura.</p>
+        </div>
+        <form id="tend-form" class="tend-form" role="search">
+          <label for="tend-q" class="sr-only">Tema de investigación</label>
+          <input id="tend-q" name="q" type="search" placeholder="Por ejemplo: memoria histórica y fotografía" autocomplete="off" required>
+          <button class="btn btn-primary" type="submit">Ver tendencia</button>
+          <label class="tend-check"><input type="checkbox" name="es"> Solo publicaciones en español</label>
+          <button class="tend-link" type="button" id="tend-ejemplo">Probar con un ejemplo</button>
+        </form>
+        <p id="tend-status" class="tend-status" role="status" aria-live="polite"></p>
+        <div id="tend-out" class="tend-out" hidden></div>
+      </div>
+    </section>
+
     <section class="sec" id="laboratorios">
       <div class="wrap">
         <div class="sec-head">
@@ -217,5 +236,6 @@
       </div>
     </div>
   </footer>
+  <script src="assets/tendencias.js" defer></script>
 </body>
 </html>
