@@ -664,3 +664,11 @@ a.card:focus-visible,
   .jef-campo-corto { flex: 1 1 100%; }
   .jef-editor { min-height: 240px; }
 }
+
+/* Cursos: logos del software, discretos y en gris; toman color al pasar el cursor */
+.card-software { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 4px 0 14px; }
+.card-software img { height: 24px; width: auto; filter: grayscale(1); opacity: .6; transition: filter .2s, opacity .2s; }
+.card-software .sw-text { font: 700 15px/22px var(--sans); letter-spacing: .08em; color: var(--muted); opacity: .8; }
+.card:hover .card-software img, .card:focus-visible .card-software img { filter: none; opacity: 1; }
+@media (hover: none) { .card-software img { filter: none; opacity: .85; } }
+.card-software img.sw-atlas { height: 34px; }
