@@ -672,3 +672,35 @@ a.card:focus-visible,
 .card:hover .card-software img, .card:focus-visible .card-software img { filter: none; opacity: 1; }
 @media (hover: none) { .card-software img { filter: none; opacity: .85; } }
 .card-software img.sw-atlas { height: 34px; }
+
+/* Menú hamburguesa (2026-12-09): por debajo de 900 px el menú se pliega tras un botón */
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .topbar.con-menu .topbar-in { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; padding-bottom: 8px; min-height: 60px; }
+  .topbar.con-menu .nav-toggle {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 6px 14px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface, #fff); color: var(--ink);
+    font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+  }
+  .nav-toggle-ico, .nav-toggle-ico::before, .nav-toggle-ico::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform .2s ease, opacity .2s ease; }
+  .nav-toggle-ico::before, .nav-toggle-ico::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle-ico::before { top: -6px; } .nav-toggle-ico::after { top: 6px; }
+  .topbar.menu-abierto .nav-toggle-ico { background: transparent; }
+  .topbar.menu-abierto .nav-toggle-ico::before { transform: translateY(6px) rotate(45deg); }
+  .topbar.menu-abierto .nav-toggle-ico::after { transform: translateY(-6px) rotate(-45deg); }
+  .topbar.con-menu .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; padding: 6px 0 10px; max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .topbar.con-menu.menu-abierto .nav { display: flex; }
+  .topbar.con-menu .nav a { justify-content: flex-start; border-radius: 10px; font-size: 17px; padding: 10px 14px; }
+  .topbar.con-menu .nav a.nav-cta { justify-content: center; margin-top: 6px; border-radius: 999px; }
+  .topbar.con-menu .nav a[aria-current="page"] { background: var(--surface-alt); }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .nav-toggle-ico, .nav-toggle-ico::before, .nav-toggle-ico::after { transition: none; } }
+
+/* Formulario por pasos: en Safari de iPhone el título del paso (legend) dentro de un fieldset
+   en grid se partía palabra por palabra. El fieldset va en bloque y el legend a todo lo ancho. */
+.cot-step { display: block; min-width: 0; }
+.cot-step > * + * { margin-top: 14px; }
+.cot-step legend { display: block; width: 100%; max-width: 100%; float: left; white-space: normal; }
+.cot-step legend + * { clear: both; margin-top: 0; }
+.cot-step legend::after { content: ""; display: table; clear: both; }
+.cot-step[hidden], .cot-preview[hidden], .cot-nav [hidden] { display: none !important; }

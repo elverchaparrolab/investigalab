@@ -1,0 +1,36 @@
+/* Menú hamburguesa en pantallas angostas (celular y tableta en vertical).
+   Sin JavaScript el menú sigue visible como lista. */
+(function () {
+  var bar = document.querySelector(".topbar");
+  var inner = bar && bar.querySelector(".topbar-in");
+  var nav = bar && bar.querySelector(".nav");
+  if (!inner || !nav) return;
+  if (!nav.id) nav.id = "menu-principal";
+
+  var bt = document.createElement("button");
+  bt.type = "button";
+  bt.className = "nav-toggle";
+  bt.setAttribute("aria-controls", nav.id);
+  bt.setAttribute("aria-expanded", "false");
+  bt.setAttribute("aria-label", "Abrir el menú");
+  bt.innerHTML = '<span class="nav-toggle-ico" aria-hidden="true"></span><span class="nav-toggle-txt">Menú</span>';
+  inner.insertBefore(bt, nav);
+  bar.classList.add("con-menu");
+
+  function abrir(si) {
+    bar.classList.toggle("menu-abierto", si);
+    bt.setAttribute("aria-expanded", si ? "true" : "false");
+    bt.setAttribute("aria-label", si ? "Cerrar el menú" : "Abrir el menú");
+  }
+  bt.addEventListener("click", function () { abrir(!bar.classList.contains("menu-abierto")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) abrir(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && bar.classList.contains("menu-abierto")) { abrir(false); bt.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (bar.classList.contains("menu-abierto") && !bar.contains(e.target)) abrir(false);
+  });
+  var mq = window.matchMedia("(min-width: 901px)");
+  var alCambiar = function () { if (mq.matches) abrir(false); };
+  if (mq.addEventListener) mq.addEventListener("change", alCambiar); else mq.addListener(alCambiar);
+})();
