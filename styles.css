@@ -966,3 +966,31 @@ html, body, .site-header, .hero, .sec, main { background: #FFFFFF !important; }
 
 /* Barra inferior del celular en blanco */
 .tabbar { background: #FFFFFF !important; }
+
+/* ===== Corrección 2026-12-10: tipografía de elverchaparro.com y tarjetas legibles ===== */
+:root, body { --display: "Alegreya", Georgia, serif; --serif: "Alegreya", Georgia, serif; --sans: "Alegreya Sans", "Helvetica Neue", Arial, sans-serif; }
+.hero h1, .sec h2, .gancho h2, .stage-title h3, .box h3, .card h4, .acceso h2, .acceso a b, .cifras b, .stage-num { font-family: var(--display) !important; font-weight: 500 !important; }
+.hero h1 { font-size: clamp(34px, 4.2vw, 50px); line-height: 1.1; letter-spacing: -0.01em; max-width: 18em; }
+.sec h2, .gancho h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.005em; }
+.stage-title h3 { font-size: 28px; letter-spacing: 0; line-height: 1.15; }
+.card h4 { font-size: 23px; line-height: 1.2; letter-spacing: 0; }
+.stage-num { font-size: 48px !important; }
+.acceso h2 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: 0; }
+.acceso a b { font-size: 21px; line-height: 1.2; }
+.cifras b { font-size: clamp(40px, 4.4vw, 56px); }
+@media (max-width: 640px) { .hero h1 { font-size: 32px; } .sec h2, .gancho h2 { font-size: 28px; } .card h4 { font-size: 21px; } .stage-title h3 { font-size: 23px; } }
+/* Tarjetas: el texto siempre sobre blanco; el color es una banda superior y un rótulo */
+.card.c-ia  { --lab: #2FA8E0; --lab-txt: #1B6FA8; }
+.card.c-fen { --lab: #FF9E8C; --lab-txt: #B4402C; }
+.card.c-tf  { --lab: #C9D930; --lab-txt: #5F7012; }
+.card.c-acd { --lab: #6FD5C0; --lab-txt: #137462; }
+.card.c-riz { --lab: #B7A8F0; --lab-txt: #5B47B8; }
+.card.c-mod { --lab: #F4B400; --lab-txt: #8A5F00; }
+.card.c-jef { --lab: #F2A6C8; --lab-txt: #9C2F63; }
+.card[class*="c-"] { background: #FFFFFF !important; border: 1px solid #E3E3DF !important; border-top: 10px solid var(--lab) !important; padding: 20px 22px 20px !important; filter: none !important; }
+.card[class*="c-"] .card-kicker { color: var(--lab-txt) !important; opacity: 1; }
+.card[class*="c-"] h4, .card[class*="c-"] p, .card[class*="c-"] .card-link { color: #1E1F22 !important; }
+.card[class*="c-"] .card-link { border-bottom-color: var(--lab-txt); }
+.card[class*="c-"]:hover { border-color: var(--lab) !important; filter: none !important; }
+.card[class*="c-"]:hover h4 { color: var(--lab-txt) !important; }
+.card[class*="c-"] .card-link { text-decoration: none !important; padding-bottom: 1px; }
