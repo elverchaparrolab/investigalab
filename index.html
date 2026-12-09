@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261209e">
+  <link rel="stylesheet" href="styles.css?v=20261209g">
 <script src="assets/menu.js?v=20261209d" defer></script>
 </head>
 <body>
@@ -55,7 +55,32 @@
       <div class="wrap">
         <p class="eyebrow">Investiga Lab · Investigación cualitativa · Formación</p>
         <h1>Formación en investigación y consultoría para estudiantes de posgrado, investigadores, grupos de investigación e instituciones</h1>
+        <p class="gancho-atajo"><a href="#tendencias">Busca gratis la tendencia de tu tema <span aria-hidden="true">↓</span></a></p>
         <p class="hero-lead">Somos un equipo que acompaña la formación en investigación cualitativa. Ofrecemos cursos de software especializado para el análisis de datos, la revisión sistemática de literatura y las metodologías de investigación contemporáneas, y asesoramos procesos de investigación. También orientamos el uso ético de la inteligencia artificial como apoyo, con trazabilidad en cada etapa del proceso y sin reemplazar el criterio del investigador.</p>
+      </div>
+    </section>
+
+    <section class="sec gancho" id="tendencias" aria-labelledby="tend-titulo">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="gancho-chip"><span>Herramienta gratuita</span> Sin registro · Resultados en segundos</p>
+          <h2 id="tend-titulo">Busca la tendencia de tu tema</h2>
+          <p>Escribe tu tema de investigación y mira cuántas publicaciones tiene por año, si crece o decae, quiénes investigan sobre él y cuáles son los textos más citados. Sirve para justificar la pertinencia del tema y para empezar tu revisión de literatura.</p>
+        </div>
+        <form id="tend-form" class="tend-form" role="search">
+          <label for="tend-q" class="sr-only">Tema de investigación</label>
+          <input id="tend-q" name="q" type="search" placeholder="Por ejemplo: memoria histórica y fotografía" autocomplete="off" required>
+          <button class="btn btn-primary" type="submit">Ver tendencia</button>
+          <label class="tend-check"><input type="checkbox" name="es"> Solo publicaciones en español</label>
+          <button class="tend-link" type="button" id="tend-ejemplo">Probar con un ejemplo</button>
+        </form>
+        <p id="tend-status" class="tend-status" role="status" aria-live="polite"></p>
+        <div id="tend-out" class="tend-out" hidden></div>
+      </div>
+    </section>
+
+    <section class="sec intro-sec">
+      <div class="wrap">
         <p class="hero-lead">Ayudamos a comprender, analizar y visualizar datos de distinta naturaleza: textos, imágenes, sonidos, archivos históricos, cartografías y otras mediaciones físicas o tecnológicas que se estudian en las ciencias sociales, las humanidades y las artes. El portal reúne cajas de herramientas, laboratorios interactivos de acceso libre y trabajo local con modelos de lenguaje (LLM) descargables, como apoyo para docentes, estudiantes e investigadores.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#laboratorios">Explorar laboratorios</a>
@@ -84,24 +109,6 @@
       </div>
     </section>
 
-    <section class="sec sec-alt" id="tendencias">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Herramienta gratuita</p>
-          <h2>Busca la tendencia de tu tema</h2>
-          <p>Escribe tu tema de investigación y mira cuántas publicaciones tiene por año, si crece o decae, quiénes investigan sobre él y cuáles son los textos más citados. Sirve para justificar la pertinencia del tema y para empezar tu revisión de literatura.</p>
-        </div>
-        <form id="tend-form" class="tend-form" role="search">
-          <label for="tend-q" class="sr-only">Tema de investigación</label>
-          <input id="tend-q" name="q" type="search" placeholder="Por ejemplo: memoria histórica y fotografía" autocomplete="off" required>
-          <button class="btn btn-primary" type="submit">Ver tendencia</button>
-          <label class="tend-check"><input type="checkbox" name="es"> Solo publicaciones en español</label>
-          <button class="tend-link" type="button" id="tend-ejemplo">Probar con un ejemplo</button>
-        </form>
-        <p id="tend-status" class="tend-status" role="status" aria-live="polite"></p>
-        <div id="tend-out" class="tend-out" hidden></div>
-      </div>
-    </section>
 
     <section class="sec" id="laboratorios">
       <div class="wrap">
