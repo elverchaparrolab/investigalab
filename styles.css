@@ -760,7 +760,7 @@ html { scroll-padding-top: 76px; }
   flex: 1 1 100%; font-family: var(--serif); font-size: clamp(20px, 2vw, 24px);
   padding: 10px 0 12px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink);
 }
-.gancho .tend-form input[type="search"]::placeholder { color: #8B8D92; font-style: italic; }
+.gancho .tend-form input[type="search"]::placeholder { color: #6B6E75; font-style: italic; }
 .gancho .tend-form input[type="search"]:focus { outline: none; border-bottom-color: var(--accent); }
 .gancho .tend-form .btn-primary { border-radius: 0; min-height: 48px; }
 .gancho .tend-out { border-top: 1px solid var(--ink); padding-top: 18px; }
