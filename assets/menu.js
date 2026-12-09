@@ -34,3 +34,27 @@
   var alCambiar = function () { if (mq.matches) abrir(false); };
   if (mq.addEventListener) mq.addEventListener("change", alCambiar); else mq.addListener(alCambiar);
 })();
+
+/* La cabecera se esconde al bajar y reaparece al subir (solo en pantallas angostas). */
+(function () {
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+  var mq = window.matchMedia("(max-width: 900px)");
+  var ultimo = window.scrollY, pendiente = false;
+  function revisar() {
+    pendiente = false;
+    var y = Math.max(0, window.scrollY), d = y - ultimo;
+    if (!mq.matches || y < 80 || bar.classList.contains("menu-abierto") || bar.contains(document.activeElement)) {
+      bar.classList.remove("oculta");
+    } else if (d > 8) {
+      bar.classList.add("oculta");
+    } else if (d < -8) {
+      bar.classList.remove("oculta");
+    }
+    if (Math.abs(d) > 8 || y < 80) ultimo = y;
+  }
+  window.addEventListener("scroll", function () {
+    if (!pendiente) { pendiente = true; window.requestAnimationFrame(revisar); }
+  }, { passive: true });
+  bar.addEventListener("focusin", function () { bar.classList.remove("oculta"); });
+})();

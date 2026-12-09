@@ -704,3 +704,16 @@ a.card:focus-visible,
 .cot-step legend + * { clear: both; margin-top: 0; }
 .cot-step legend::after { content: ""; display: table; clear: both; }
 .cot-step[hidden], .cot-preview[hidden], .cot-nav [hidden] { display: none !important; }
+
+/* Espacio de lectura en celular (2026-12-09) */
+.topbar { transition: transform .25s ease; }
+.topbar.oculta { transform: translateY(-100%); }
+html { scroll-padding-top: 76px; }
+@media (max-width: 640px) {
+  .hero { padding: 22px 0 28px; }
+  .crumb { margin-bottom: 6px; font-size: 13px; }
+  .eyebrow { margin-bottom: 8px; font-size: 12px; }
+  .hero h1 { font-size: clamp(28px, 8vw, 31px); line-height: 1.12; margin-bottom: 14px; }
+  .hero-lead { font-size: 17px; margin-bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
