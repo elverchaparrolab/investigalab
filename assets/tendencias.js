@@ -51,7 +51,10 @@
     const q = form.q.value.trim();
     if (q.length < 3) { status.textContent = "Escribe un tema de al menos tres letras."; return; }
     const filter = [`publication_year:${FROM}-${NOW}`, "type:article|book-chapter|book|review|dissertation"];
-    if (form.es.checked) filter.push("language:es");
+    const NOMBRES = { es: "español", en: "inglés", pt: "portugués" };
+    const langs = [...form.querySelectorAll('input[name="lang"]:checked')].map(c => c.value);
+    if (langs.length) filter.push("language:" + langs.join("|"));
+    const enLenguas = langs.length ? " en " + langs.map(l => NOMBRES[l]).join(langs.length > 2 ? ", " : " y ").replace(/, ([^,]*)$/, " y $1") : "";
     const base = { search: q, filter: filter.join(",") };
     status.textContent = "Consultando OpenAlex…";
     out.hidden = true;
@@ -71,7 +74,7 @@
       const t = trend(years);
       const top = arr => arr.filter(g => g.key && g.key !== "unknown").slice(0, 5);
       out.innerHTML = `
-        <div class="tend-summary"><span class="tend-badge ${t.cls}">${t.label}</span><p><b>${fmt(total)}</b> publicaciones sobre “${esc(q)}” entre ${FROM} y ${NOW}${form.es.checked ? " en español" : ""}. ${t.txt}</p></div>
+        <div class="tend-summary"><span class="tend-badge ${t.cls}">${t.label}</span><p><b>${fmt(total)}</b> publicaciones sobre “${esc(q)}” entre ${FROM} y ${NOW}${enLenguas}. ${t.txt}</p></div>
         <div class="tend-chart">${chart(years)}<p class="tend-note">La última barra (${NOW}) es el año en curso y todavía está incompleta.</p></div>
         <div class="tend-grid">${list("Autores con más publicaciones", top(a.group_by))}${list("Instituciones", top(i.group_by))}${list("Revistas y fuentes", top(s.group_by))}</div>
         <div class="tend-list tend-works"><h4>Publicaciones más citadas</h4><ol>${w.results.map(r => `<li><a href="${esc(r.doi || r.id)}" target="_blank" rel="noopener">${esc(r.display_name)}</a> <span class="tend-meta">${r.publication_year} · ${fmt(r.cited_by_count)} citas</span></li>`).join("")}</ol></div>
@@ -88,6 +91,6 @@
   });
 
   document.getElementById("tend-ejemplo").addEventListener("click", () => {
-    form.q.value = "fotoelicitación"; form.es.checked = false; form.requestSubmit();
+    form.q.value = "fotoelicitación"; form.querySelectorAll('input[name="lang"]').forEach(c => c.checked = false); form.requestSubmit();
   });
 })();

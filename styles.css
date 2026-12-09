@@ -784,3 +784,7 @@ html { scroll-padding-top: 76px; }
 .gancho h2 { margin-bottom: 6px; }
 .gancho .sec-head p.gancho-nota { font-size: 13px; letter-spacing: .04em; color: #B9B5AD; margin: 0 0 16px; }
 .hero .hero-lead + .gancho-atajo { margin: 6px 0 0; }
+.tend-langs { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.tend-langs legend { float: left; margin-right: 4px; font-weight: 600; color: inherit; padding: 0; }
+.gancho .tend-langs legend { color: #D6D3CC; }
+.tend-langs .tend-check { min-height: 32px; }

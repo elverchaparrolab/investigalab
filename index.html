@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261209i">
+  <link rel="stylesheet" href="styles.css?v=20261209j">
 <script src="assets/menu.js?v=20261209d" defer></script>
 </head>
 <body>
@@ -71,7 +71,7 @@
           <label for="tend-q" class="sr-only">Tema de investigación</label>
           <input id="tend-q" name="q" type="search" placeholder="Por ejemplo: memoria histórica y fotografía" autocomplete="off" required>
           <button class="btn btn-primary" type="submit">Ver tendencia</button>
-          <label class="tend-check"><input type="checkbox" name="es"> Solo publicaciones en español</label>
+          <fieldset class="tend-langs"><legend>Publicaciones en</legend><label class="tend-check"><input type="checkbox" name="lang" value="es"> Español</label><label class="tend-check"><input type="checkbox" name="lang" value="en"> Inglés</label><label class="tend-check"><input type="checkbox" name="lang" value="pt"> Portugués</label></fieldset>
           <button class="tend-link" type="button" id="tend-ejemplo">Probar con un ejemplo</button>
         </form>
         <p id="tend-status" class="tend-status" role="status" aria-live="polite"></p>
@@ -247,6 +247,6 @@
       </div>
     </div>
   </footer>
-  <script src="assets/tendencias.js" defer></script>
+  <script src="assets/tendencias.js?v=20261209j" defer></script>
 </body>
 </html>
