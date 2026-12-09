@@ -1020,3 +1020,15 @@ html, body, .site-header, .hero, .sec, main { background: #FFFFFF !important; }
 .card .card-software img.sw-atlas { height: 30px; }
 .card .card-software .sw-text { color: #1E1F22 !important; opacity: 1 !important; font-weight: 700; letter-spacing: .04em; }
 .card .card-software img.sw-atlas { height: 44px; margin: -8px 0; }
+
+/* Bloques de color en Inicio (pilares) y Presentación (perfiles), misma paleta que los laboratorios */
+.pillars .pillar:nth-child(1), .audience-grid .box:nth-child(1) { --bk: #9FD4F2; --bk-txt: #0A3350; }
+.pillars .pillar:nth-child(2), .audience-grid .box:nth-child(2) { --bk: #FF9E8C; --bk-txt: #5A1A10; }
+.pillars .pillar:nth-child(3), .audience-grid .box:nth-child(3) { --bk: #6FD5C0; --bk-txt: #0B3D33; }
+.pillars .pillar:nth-child(4) { --bk: #B7A8F0; --bk-txt: #2A1D66; }
+.pillars { gap: 14px !important; }
+.pillars .pillar, .audience-grid .box { background: var(--bk) !important; border: 0 !important; border-radius: 0 !important; padding: 20px 20px 22px !important; }
+.pillars .pillar strong, .pillars .pillar span, .audience-grid .box h3, .audience-grid .box p, .audience-grid .box .card-kicker { color: var(--bk-txt) !important; opacity: 1 !important; }
+.pillars .pillar strong { font-size: 17px; }
+.audience-grid { gap: 14px !important; }
+.audience-grid .box .card-kicker { font-weight: 600; }
