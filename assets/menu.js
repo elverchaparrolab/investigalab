@@ -58,3 +58,13 @@
   }, { passive: true });
   bar.addEventListener("focusin", function () { bar.classList.remove("oculta"); });
 })();
+
+/* Carga la experiencia tipo app en celular (assets/app-movil.js). */
+(function () {
+  var yo = document.currentScript && document.currentScript.src;
+  if (!yo) { var s = document.querySelector('script[src*="assets/menu.js"]'); yo = s && s.src; }
+  if (!yo) return;
+  var app = document.createElement("script");
+  app.src = yo.replace(/menu\.js(\?.*)?$/, "app-movil.js?v=20261209c");
+  document.body.appendChild(app);
+})();
