@@ -1,7 +1,7 @@
 Investiga Lab (investigalab.com)
 © junio de 2026, Elver Chaparro Cardozo
 
-1. Textos, guías, imágenes y materiales formativos
+1. Textos, guías, ilustraciones y materiales formativos
    Licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)
    https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
    Cita sugerida: Chaparro Cardozo, E. (2026). Investiga Lab. https://investigalab.com
@@ -33,6 +33,10 @@ Investiga Lab (investigalab.com)
    - La marca, el nombre, el logo, el sello y la identidad visual de Investiga Lab
      (carpeta assets/identidad/ y archivos logo-*) no se incluyen en las licencias
      anteriores. Todos los derechos reservados.
+   - Las fotografías de personas (carpeta assets/equipo/) no se incluyen en las
+     licencias anteriores. Todos los derechos reservados.
+   - Las fuentes Alegreya y Alegreya Sans (carpeta assets/fuentes/) conservan su
+     licencia SIL Open Font License 1.1; ver OFL-Alegreya.txt y OFL-AlegreyaSans.txt.
    - Logotipos de terceros (carpeta assets/software/): ATLAS.ti, Bibliometrix y R
      son marcas de sus respectivos titulares y se usan solo para identificar el
      software de cada curso. Logo de R: © 2016 The R Foundation, CC BY-SA 4.0,

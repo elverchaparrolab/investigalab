@@ -46,7 +46,9 @@
       "§",
       v("nombre") && "Nombre: " + v("nombre"),
       v("institucion") && "Institución: " + v("institucion"),
-      v("lugar") && "Ciudad y país: " + v("lugar")
+      v("lugar") && "Ciudad y país: " + v("lugar"),
+      "§",
+      f.autorizo.checked && "Autorizo el tratamiento de mis datos según la política de investigalab.com/privacidad (versión 2)."
     ].filter(Boolean).map(x => x === "§" ? "" : x);
     const text = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
     pre.textContent = text;
