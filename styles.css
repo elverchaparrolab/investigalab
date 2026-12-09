@@ -717,3 +717,23 @@ html { scroll-padding-top: 76px; }
   .hero-lead { font-size: 17px; margin-bottom: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
+
+/* Unidad editorial (2026-12-09): recuadros, pilares y formulario con el mismo
+   lenguaje de las tarjetas de portada: filete superior en tinta, sin caja
+   blanca, sin esquinas redondeadas ni sombra. */
+.pillar, .box, .cot {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pillar { padding: 14px 0 18px; }
+.box { padding: 18px 0 22px; }
+.cot { padding: 18px 0 8px; }
+.cot-opt { border-radius: 0; border: 0; border-top: 1px solid var(--border); background: transparent; padding: 12px 0; }
+.cot-opt:has(input:checked) { background: transparent; border-color: var(--ink); }
+.cot-opt:has(input:checked) b { color: var(--accent); }
+.cot-step input[type="text"], .cot-step select, .cot-step textarea { border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding-left: 0; padding-right: 0; }
+.cot-preview pre { border-radius: 0; }
+.nav-toggle { border: 0 !important; background: transparent !important; border-radius: 0 !important; padding-right: 0 !important; }
