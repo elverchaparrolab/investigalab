@@ -783,3 +783,4 @@ html { scroll-padding-top: 76px; }
 .gancho-atajo small { font-size: 12px; font-weight: 500; letter-spacing: .04em; opacity: .85; }
 .gancho h2 { margin-bottom: 6px; }
 .gancho .sec-head p.gancho-nota { font-size: 13px; letter-spacing: .04em; color: #B9B5AD; margin: 0 0 16px; }
+.hero .hero-lead + .gancho-atajo { margin: 6px 0 0; }
