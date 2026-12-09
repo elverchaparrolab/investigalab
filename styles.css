@@ -1013,3 +1013,10 @@ html, body, .site-header, .hero, .sec, main { background: #FFFFFF !important; }
 .card[class*="c-"]:hover h4 { color: var(--lab-txt) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .card[class*="c-"]:focus-visible { outline: 3px solid var(--lab-txt); outline-offset: 3px; }
 .card.c-ia { --lab: #9FD4F2; --lab-txt: #0A3350; }
+
+/* Logos de software: a color, sobre placa blanca para que no se pierdan en las tarjetas de color */
+.card .card-software { align-self: flex-start; display: inline-flex; background: #FFFFFF; padding: 8px 12px; gap: 8px 14px; border-radius: 0; margin: 6px 0 16px; }
+.card .card-software img { filter: none !important; opacity: 1 !important; height: 24px; }
+.card .card-software img.sw-atlas { height: 30px; }
+.card .card-software .sw-text { color: #1E1F22 !important; opacity: 1 !important; font-weight: 700; letter-spacing: .04em; }
+.card .card-software img.sw-atlas { height: 44px; margin: -8px 0; }
