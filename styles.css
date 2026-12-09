@@ -771,3 +771,8 @@ html { scroll-padding-top: 76px; }
   .gancho { padding: 34px 0 40px; }
   .gancho .tend-form .btn-primary { flex: 1 1 100%; }
 }
+
+/* Casillas de idioma del buscador */
+.tend-langs { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.tend-langs legend { float: left; margin-right: 6px; font-weight: 600; color: inherit; padding: 0; }
+.tend-langs .tend-check { min-height: 44px; }
