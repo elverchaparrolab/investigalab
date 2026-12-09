@@ -994,3 +994,21 @@ html, body, .site-header, .hero, .sec, main { background: #FFFFFF !important; }
 .card[class*="c-"]:hover { border-color: var(--lab) !important; filter: none !important; }
 .card[class*="c-"]:hover h4 { color: var(--lab-txt) !important; }
 .card[class*="c-"] .card-link { text-decoration: none !important; padding-bottom: 1px; }
+
+/* ===== Tarjetas de laboratorio: bloque sólido con texto tonal (2026-12-10) ===== */
+.card.c-ia  { --lab: #2FA8E0; --lab-txt: #06263A; }
+.card.c-fen { --lab: #FF9E8C; --lab-txt: #5A1A10; }
+.card.c-tf  { --lab: #C9D930; --lab-txt: #2C3505; }
+.card.c-acd { --lab: #6FD5C0; --lab-txt: #0B3D33; }
+.card.c-riz { --lab: #B7A8F0; --lab-txt: #2A1D66; }
+.card.c-mod { --lab: #F4B400; --lab-txt: #4A3000; }
+.card.c-jef { --lab: #F2A6C8; --lab-txt: #5C1238; }
+.card[class*="c-"] { background: var(--lab) !important; border: 0 !important; padding: 24px 24px 22px !important; }
+.card[class*="c-"] .card-kicker, .card[class*="c-"] h4, .card[class*="c-"] p, .card[class*="c-"] .card-link { color: var(--lab-txt) !important; }
+.card[class*="c-"] .card-kicker { font-weight: 600; letter-spacing: .02em; opacity: 1; }
+.card[class*="c-"] h4 { margin-top: 6px; }
+.card[class*="c-"] p { opacity: .92; }
+.card[class*="c-"] .card-link { border-bottom: 1px solid currentColor; font-weight: 600; }
+.card[class*="c-"]:hover { border: 0 !important; filter: saturate(1.08) brightness(1.03) !important; }
+.card[class*="c-"]:hover h4 { color: var(--lab-txt) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.card[class*="c-"]:focus-visible { outline: 3px solid var(--lab-txt); outline-offset: 3px; }
