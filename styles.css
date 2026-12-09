@@ -835,6 +835,8 @@ main p a { text-decoration: underline; text-decoration-thickness: 1px; text-unde
 .nav a.nav-cta { background: none; color: var(--ink); border-radius: 0; }
 .nav a.nav-cta:hover { background: none; }
 .nav a.nav-quote { color: var(--ink); border: 1px solid var(--ink); border-radius: 0; margin-left: 6px; }
+/* Ventanas medianas: el menú cabe en una línea con “Ruta de investigación+IA” */
+@media (min-width: 901px) and (max-width: 1179px) { .nav { gap: 0; } .nav a { font-size: 14px; padding: 6px 7px; } }
 .nav a.nav-quote:hover { background: var(--ink); color: var(--bg); }
 @media (max-width: 900px) {
   .topbar.con-menu .nav a { border-radius: 0; border-top: 1px solid var(--border); padding: 12px 0; }
