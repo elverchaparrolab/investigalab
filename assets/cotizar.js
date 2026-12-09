@@ -1,4 +1,4 @@
-// Cotiza tu proyecto · arma un mensaje en el navegador; no envía datos a ningún servidor.
+// Cotiza tu proyecto · arma un mensaje en el navegador; el sitio no guarda ni envía datos. Requiere autorización de tratamiento antes de mostrar los botones de envío.
 (function () {
   const f = document.getElementById("cot");
   if (!f) return;
@@ -53,12 +53,14 @@
     f.querySelector(".cot-preview").hidden = false;
     wa.href = "https://wa.me/573115376326?text=" + encodeURIComponent(text);
     mail.href = "mailto:investigium.lab@gmail.com?subject=" + encodeURIComponent("Cotización · " + v("servicio")) + "&body=" + encodeURIComponent(text);
-    const ok = !!v("nombre");
+    const hasName = !!v("nombre"), auth = f.autorizo.checked;
+    const ok = hasName && auth;
     wa.hidden = mail.hidden = !ok;
-    err.textContent = ok ? "" : "Escribe tu nombre para armar el mensaje.";
+    err.textContent = ok ? "" : !hasName ? "Escribe tu nombre para armar el mensaje." : "Marca la autorización de tratamiento de datos para enviar el mensaje.";
   }
   next.onclick = () => { if (!valid()) return; i++; show(); steps[i].querySelector("input,select,textarea")?.focus(); };
   prev.onclick = () => { i--; show(); };
+  f.addEventListener("change", () => { if (i === steps.length - 1) build(); });
   f.addEventListener("input", () => { if (i === steps.length - 1) build(); });
   f.addEventListener("submit", e => e.preventDefault());
   show();

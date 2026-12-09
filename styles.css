@@ -1032,3 +1032,18 @@ html, body, .site-header, .hero, .sec, main { background: #FFFFFF !important; }
 .pillars .pillar strong { font-size: 17px; }
 .audience-grid { gap: 14px !important; }
 .audience-grid .box .card-kicker { font-weight: 600; }
+
+/* Páginas legales, nota de datos en laboratorios y autorización en Cotizar */
+.legal-text{max-width:760px}
+.legal-text h2{font-size:clamp(22px,2.2vw,28px);margin:36px 0 10px}
+.legal-text h3{font-size:20px;margin:24px 0 8px}
+.legal-text p,.legal-text li{font-size:17px;line-height:1.6}
+.legal-text ul{padding-left:20px;margin:0 0 12px}
+.legal-text li{margin-bottom:6px}
+.legal-fecha{font-family:var(--sans);font-size:14px!important;color:#5A5A5A}
+.legal-text table{width:100%;border-collapse:collapse;font-size:15px}
+.legal-text th,.legal-text td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #D8D4CC}
+.card .card-datos{font-size:14px;margin-top:auto;padding-top:6px;border-top:1px solid currentColor;opacity:.95}
+.card .card-datos + .card-link{margin-top:10px}
+.cot-consent{display:flex!important;gap:10px;align-items:flex-start;font-size:15px;margin-top:10px}
+.cot-consent input{margin-top:4px;flex:none;width:auto}

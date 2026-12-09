@@ -25,10 +25,8 @@
   <meta property="og:image:alt" content="Investiga Lab: formación en investigación y consultoría. Cursos de software especializado, revisión sistemática de literatura, asesoría a procesos de investigación y uso ético de la IA.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://investigalab.com/assets/og-investigalab-v8.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600;700&family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261210f">
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../styles.css?v=20261210g">
 <script src="../assets/menu.js?v=20261209d" defer></script>
 </head>
 <body>
@@ -125,7 +123,8 @@
             <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
             <label>Universidad o institución<input name="institucion" type="text" autocomplete="organization"></label>
             <label>Ciudad y país<input name="lugar" type="text" placeholder="Tunja, Colombia"></label>
-            <p class="cot-privacy">Este formulario no guarda ni envía tus datos a ningún servidor: solo arma el mensaje en tu navegador. Tú decides si lo envías.</p>
+            <p class="cot-privacy">Este sitio no guarda tus respuestas: el formulario solo arma un mensaje en tu navegador. Si lo envías, el mensaje viaja por WhatsApp o por tu correo y llega al equipo de Investiga Lab, que lo usa solo para responder tu solicitud y preparar la propuesta. No incluyas datos de participantes de tu investigación, datos de salud ni datos de menores. Detalles en la <a href="../privacidad/">política de tratamiento de datos</a>.</p>
+            <label class="cot-consent"><input type="checkbox" name="autorizo"><span>Autorizo a Elver Chaparro Cardozo y a Arley Zamir Chaparro Cardozo a tratar los datos de este mensaje para responder mi solicitud, según la <a href="../privacidad/">política de tratamiento de datos</a>.</span></label>
             <div class="cot-preview" hidden><h3>Tu solicitud</h3><pre id="cot-text"></pre></div>
           </fieldset>
 
@@ -157,10 +156,12 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <img src="../assets/identidad/01-investiga-lab-color.svg" alt="Investiga Lab · Investigación cualitativa · Formación">
-        <p class="footer-meta">© junio de 2026, <strong>Elver Chaparro Cardozo</strong>. Iniciativa académica de su autoría. Textos y materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Código bajo licencia <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.</p>
-        <p class="footer-meta">La marca, el logo y la identidad visual de Investiga Lab no se incluyen en esas licencias. ATLAS.ti, ELAN, Bibliometrix y R son marcas de sus respectivos titulares.</p>
+        <p class="footer-meta">© junio de 2026, <strong>Elver Chaparro Cardozo</strong>. Responsable del sitio y del tratamiento de datos. Textos y materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Código bajo licencia <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.</p>
+        <p class="footer-meta">La marca, el logo, la identidad visual de Investiga Lab y las fotografías de personas no se incluyen en esas licencias. ATLAS.ti, ELAN, Bibliometrix y R son marcas de sus respectivos titulares, sin afiliación con Investiga Lab.</p>
       </div>
       <div class="footer-links">
+        <a href="../privacidad/">Privacidad y datos</a>
+        <a href="../terminos/">Términos y aviso legal</a>
         <a href="../">Inicio</a>
         <a href="https://elverchaparro.com/">elverchaparro.com</a>
         <a href="https://atlasiconoclash.org/">atlasiconoclash.org</a>
@@ -168,6 +169,6 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/cotizar.js" defer></script>
+  <script src="../assets/cotizar.js?v=20261210g" defer></script>
 </body>
 </html>
