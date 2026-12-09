@@ -65,6 +65,6 @@
   if (!yo) { var s = document.querySelector('script[src*="assets/menu.js"]'); yo = s && s.src; }
   if (!yo) return;
   var app = document.createElement("script");
-  app.src = yo.replace(/menu\.js(\?.*)?$/, "app-movil.js?v=20261209c");
+  app.src = yo.replace(/menu\.js(\?.*)?$/, "app-movil.js?v=20261209d");
   document.body.appendChild(app);
 })();
