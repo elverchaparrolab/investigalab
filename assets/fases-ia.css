@@ -1,0 +1,105 @@
+/* Página "Uso de la IA en las fases de investigación": gráfico y directorio. */
+.sec.sec-mia > .wrap > .mia { grid-column: 1 / -1; }
+.sec.sec-ancha:not(.gancho) > .wrap, .sec.sec-ancha:not(.gancho) .sec-head { display: block; }
+.sec.sec-ancha .sec-head > p { max-width: 42em; }
+#grafico, #herramientas-por-fase, .dir-fase { scroll-margin-top: 90px; }
+
+.mia .legend { max-width: 46em; color: var(--muted); margin: 0 0 28px; }
+.mia .legend strong { color: var(--ink); }
+.mia .stage { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: start; background: #fff; border: 1px solid var(--border); padding: 32px; }
+.mia-izq { position: sticky; top: 96px; }
+.mia .map { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto; }
+.mia .map svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mia .ring { fill: none; stroke: var(--border); stroke-width: 2; }
+.mia .flow { fill: none; stroke: url(#flujo); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 900; animation: mia-correr 9s linear infinite; }
+@keyframes mia-correr { to { stroke-dashoffset: -960; } }
+.mia .retorno { fill: none; stroke: rgba(30, 31, 34, .22); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.mia .retorno.on { stroke: var(--c); stroke-width: 2.4; }
+
+.mia .fase { cursor: pointer; outline: none; }
+.mia .fase .halo { fill: var(--c); opacity: 0; transition: opacity .3s; }
+.mia .fase .nodo { fill: #fff; stroke: var(--c); stroke-width: 2.5; transition: fill .3s; }
+.mia .fase .num { fill: var(--c); font: 700 17px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mia .fase .nom { fill: var(--muted); font: 700 14px var(--sans); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.mia .fase.on .halo { opacity: .16; }
+.mia .fase.on .nodo { fill: var(--c); }
+.mia .fase.on .num { fill: #fff; }
+.mia .fase.on .nom { fill: var(--ink); }
+.mia .fase:focus-visible .nodo { stroke: var(--ink); stroke-width: 5; }
+.mia .sat { fill: rgba(30, 31, 34, .16); transition: fill .3s; }
+.mia .fase.on .sat { fill: var(--c); }
+.mia .satlbl { font: 700 9px var(--sans); fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; opacity: 0; }
+.mia .fase.on .satlbl { opacity: 1; }
+
+.mia .centro { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.mia .centro .t { font: italic 400 17px/1.2 var(--serif); color: var(--muted); }
+.mia .capas { display: flex; flex-direction: column-reverse; gap: 4px; margin-top: 8px; }
+.mia .capa { font-size: 13px; line-height: 1.25; padding: 4px 8px; background: var(--bg); color: var(--muted); }
+.mia .capa.llena { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--ink); }
+.mia .capa.actual { box-shadow: inset 0 0 0 1.5px var(--c); }
+.mia .pista { margin: 20px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+.mia .panel { min-height: 560px; border-top: 6px solid var(--c); padding-top: 18px; }
+.mia .panel .n { font: 500 44px/1 var(--serif); color: var(--c); }
+.mia .panel h3 { font: 500 30px/1.15 var(--serif); margin: 6px 0 2px; }
+.mia .panel p { margin: 2px 0 0; font-size: 17px; line-height: 1.5; }
+.mia .retoma, .mia .vuelve { font-size: 16px; color: var(--muted); }
+.mia .lbl { margin-top: 18px; font-weight: 700; font-size: 16px; }
+.mia .lbl.c { color: var(--c); }
+.mia .ias { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; font-size: 17px; line-height: 1.45; }
+.mia .ias li { display: grid; gap: 5px; }
+.mia .ias li > span:first-child { display: flex; flex-wrap: wrap; gap: 6px; }
+.mia .chip { font-size: 15px; font-weight: 500; padding: 3px 10px; text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--c) 14%, #fff); }
+.mia .chip:hover { background: var(--c); color: #fff; }
+.mia .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-top: 18px; border-top: 1px solid var(--border); }
+.mia .vuelve { margin-top: 18px; }
+.mia .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; font-size: 16px; font-weight: 700; }
+.mia .links a { text-underline-offset: 4px; text-decoration-color: var(--c); }
+.mia .support { margin-top: 20px; padding: 16px 18px; background: var(--bg); }
+.mia .support h4 { margin: 0 0 4px; font: 700 16px/1.3 var(--sans); }
+.mia .support.obs { margin-top: 32px; padding: 0; background: none; max-width: 46em; }
+.mia .support.obs h3 { font: 500 26px/1.2 var(--serif); margin: 0 0 8px; }
+.mia .support.obs p { margin: 0 0 12px; }
+
+.card .guia-tit { margin: 6px 0 0; font: 500 23px/1.2 var(--serif); color: inherit; }
+.card[class*="c-"]:has(.guia-tit) { color: var(--lab-txt) !important; }
+
+.dir-aviso { max-width: 42em; margin: 0 0 40px; padding: 16px 20px; background: #fff; border: 1px solid var(--border); }
+.dir-fase { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 8px 40px; padding: 28px 0 32px; border-top: 1px solid var(--ink); }
+.dir-fase h3 { margin: 0; font: 500 25px/1.2 var(--serif); }
+.dir-fase h3 span { display: block; color: var(--accent); font-size: 36px; line-height: 1; margin-bottom: 6px; }
+.dir-fase p { margin: 0 0 14px; max-width: 42em; }
+.dir-grupo { border-top: 1px solid var(--border); }
+.dir-grupo:last-of-type { border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.dir-grupo summary { padding: 14px 0; min-height: 48px; cursor: pointer; font-weight: 700; }
+.dir-grupo summary:hover { color: var(--accent); }
+.dir-grupo summary span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.dir-grupo summary:focus-visible, .mia a:focus-visible, .dir a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dir-tabla { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 18px; font-size: 16px; line-height: 1.45; background: #fff; }
+.dir-tabla th, .dir-tabla td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
+.dir-tabla thead th { font-size: 15px; color: var(--muted); }
+.dir-tabla th:first-child { width: 24%; }
+.dir-tabla a { text-underline-offset: 3px; }
+
+@media (max-width: 960px) {
+  .mia .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+  .mia-izq { position: static; }
+  .mia .panel { min-height: 0; }
+  .dir-fase { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .mia .stage { padding: 20px 12px; }
+  .mia .orbita { display: none; }
+  .mia .fase .num { font-size: 22px; }
+  .mia .fase .nom { font-size: 22px; stroke-width: 6px; }
+  .mia .capa { display: none; }
+  .mia .capa.actual { display: block; font-size: 14px; }
+  .mia .dos { grid-template-columns: 1fr; }
+  .dir-tabla, .dir-tabla tbody, .dir-tabla tr, .dir-tabla td, .dir-tabla tbody th { display: block; width: auto; }
+  .dir-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dir-tabla tr { padding: 14px; border-bottom: 1px solid var(--border); }
+  .dir-tabla tbody th, .dir-tabla td { padding: 0 0 8px; border: 0; }
+  .dir-tabla th:first-child { width: auto; font-size: 18px; }
+  .dir-tabla td::before { content: attr(data-l); display: block; font-size: 14px; color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) { .mia .flow { animation: none; } }

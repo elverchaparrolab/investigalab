@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uso de la IA en las fases de investigación · Investiga Lab</title>
+  <meta name="description" content="Gráfico interactivo de las seis fases de una investigación cualitativa y directorio de 81 herramientas para investigar con IA: qué produce cada fase, qué cuidar y qué sigues decidiendo tú.">
+  <link rel="canonical" href="https://investigalab.com/ia-en-las-fases/">
+  <meta name="author" content="Elver Chaparro Cardozo">
+  <meta name="copyright" content="© junio de 2026, Elver Chaparro Cardozo">
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icono-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Uso de la IA en las fases de investigación · Investiga Lab">
+  <meta property="og:description" content="Gráfico interactivo de las seis fases de una investigación cualitativa y directorio de 81 herramientas para investigar con IA: qué produce cada fase, qué cuidar y qué sigues decidiendo tú.">
+  <meta property="og:url" content="https://investigalab.com/ia-en-las-fases/">
+  <meta property="og:site_name" content="Investiga Lab">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://investigalab.com/assets/og-investigalab-v8.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Investiga Lab: formación en investigación y consultoría. Cursos de software especializado, revisión sistemática de literatura, asesoría a procesos de investigación y uso ético de la IA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://investigalab.com/assets/og-investigalab-v8.jpg">
+  <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../styles.css?v=20261210i">
+<link rel="stylesheet" href="../assets/fases-ia.css?v=20261210c">
+<script src="../assets/fases-ia.js?v=20261210c" defer></script>
+<script src="../assets/menu.js?v=20261209d" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand-link" href="../" aria-label="Investiga Lab · Inicio">
+        <img src="../assets/identidad/01-investiga-lab-compacto-color.svg" alt="Investiga Lab">
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="../presentacion/">Presentación</a>
+        <a href="../quienes-somos/">Quiénes somos</a>
+        <a href="../laboratorios/">Laboratorios</a>
+        <a href="../cajas-de-herramientas/">Cajas de herramientas</a>
+        <a href="../cursos/">Cursos</a>
+        <a href="https://elverchaparro.com/">Elver Chaparro</a>
+        <a class="nav-quote" href="../cotizar/">Cotizar</a>
+        <a class="nav-cta" href="https://investigium.github.io/ruta-investigacion-ia/" target="_blank" rel="noopener noreferrer">Ruta de investigación+IA ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../">Inicio</a> / IA en las fases</p>
+        <p class="eyebrow">Gráfico interactivo y directorio</p>
+        <h1>Uso de la IA en las fases de investigación</h1>
+        <p class="hero-lead">Una investigación cualitativa avanza por seis fases: cada una produce algo que la siguiente retoma, y a veces obliga a volver atrás. Este mapa muestra en qué puede ayudar la IA en cada fase y qué sigues decidiendo tú. Pasa el cursor (o toca) una fase para ver qué produce, qué herramientas pueden acompañarla y qué dejar registrado.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#grafico">Explorar el gráfico</a>
+          <a class="btn btn-outline" href="#herramientas-por-fase">Ir al directorio de herramientas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-mia" id="grafico" aria-labelledby="t-grafico">
+      <div class="wrap">
+        <div class="mia">
+          <h2 id="t-grafico">Las seis fases</h2>
+          <p class="legend"><strong>Cómo leer el mapa:</strong> los satélites representan una selección de herramientas con funciones de IA, no métodos de investigación. Los métodos y sus laboratorios aparecen en los recursos metodológicos. <strong>Obsidian acompaña las seis fases</strong> como espacio de notas y conexiones; su uso básico no es IA ni requiere activarla.</p>
+          <div class="stage">
+            <div class="mia-izq">
+              <div class="map">
+                <svg viewBox="0 0 560 560" role="group" aria-label="Seis fases de la investigación">
+          <defs>
+            <linearGradient id="flujo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2fa8e0"/><stop offset=".5" stop-color="#c9d930"/><stop offset="1" stop-color="#f4b400"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring" cx="280" cy="280" r="182"/>
+          <circle class="flow" cx="280" cy="280" r="182" transform="rotate(-90 280 280)"/>
+          <g id="retornos"></g>
+          <g id="fases"></g>
+        </svg>
+                <div class="centro"><div class="t">Tu proyecto</div><div class="capas" id="capas"></div></div>
+              </div>
+              <p class="pista">El trazo que recorre el anillo es el avance; las líneas punteadas, los retornos.</p>
+            </div>
+            <div class="panel" id="panel" aria-live="polite"><noscript>Activa JavaScript para usar el gráfico. El directorio de abajo funciona sin él.</noscript></div>
+          </div>
+          <div class="support obs"><h3>Obsidian: un espacio transversal para pensar</h3><p>Zettelkasten es un método de notas conectadas; Obsidian es la herramienta digital para desarrollar esa práctica. Conserva preguntas, fichas, decisiones, memos y argumentos enlazados a lo largo del proceso. Su grafo muestra los enlaces entre notas: no genera por sí mismo evidencia ni interpretación.</p><p><a href="https://elverchaparro.com/contenido/#obsidian">Una práctica con Obsidian y Zettelkasten</a> · <a href="https://obsidian.md/" target="_blank" rel="noreferrer noopener">Sitio oficial de Obsidian</a></p><p>Las notas se guardan en una bóveda local. La IA depende de integraciones opcionales: revisa si envían contenido a servicios externos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-ancha" aria-labelledby="t-guias">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="t-guias">Guías y recursos abiertos del laboratorio</h2></div>
+        <div class="cards cards-3">
+          <article class="card c-ia">
+            <span class="card-kicker">Antes de empezar</span>
+            <h3 class="guia-tit">Prompts, loops y agentes</h3>
+            <p>Qué son, cómo operan en un proyecto de investigación y cómo redactarlos, con plantillas para un prompt y un agente.</p>
+            <a class="card-link" href="https://investigium.github.io/ruta-investigacion-ia/prompts-y-agentes.html#inicio" target="_blank" rel="noopener noreferrer" aria-label="Abrir: Prompts, loops y agentes">Abrir ↗</a>
+          </article>
+          <article class="card c-tf">
+            <span class="card-kicker">Coherencia del proyecto</span>
+            <h3 class="guia-tit">Libro de prompts · Matriz de coherencia</h3>
+            <p>La matriz que alinea problema, preguntas, objetivos y método, con el mapa y el cronograma del proyecto.</p>
+            <a class="card-link" href="https://investigium.github.io/libro-prompts-matriz/" target="_blank" rel="noopener noreferrer" aria-label="Abrir: Libro de prompts · Matriz de coherencia">Abrir ↗</a>
+          </article>
+          <article class="card c-acd">
+            <span class="card-kicker">Revisión de literatura</span>
+            <h3 class="guia-tit">Revisión sistemática paso a paso</h3>
+            <p>Las cuatro fases de PRISMA 2020, una herramienta por pregunta y la evidencia sobre la IA como segundo revisor.</p>
+            <a class="card-link" href="https://investigium.github.io/ruta-investigacion-ia/#rsl" target="_blank" rel="noopener noreferrer" aria-label="Abrir: Revisión sistemática paso a paso">Abrir ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-ancha" id="herramientas-por-fase" aria-labelledby="t-dir">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="t-dir">Directorio de herramientas para investigar con IA</h2><p>Directorio de 81 herramientas, organizado según la tarea principal que pueden apoyar. Una misma herramienta puede intervenir en varias fases. Verificación de nombres, enlaces y funciones documentadas por sus proveedores: 26 de noviembre de 2026.</p></div>
+        <p class="dir-aviso">El acceso, las funciones de IA, los cupos y el tratamiento de datos dependen de cada proveedor y plan. Antes de cargar documentos o datos de participantes, revisa autorización, condiciones y privacidad. Las respuestas, citas, transcripciones y códigos necesitan revisión humana.</p>
+        <div class="dir">
+<section class="dir-fase" id="ia-fase-1" aria-labelledby="t-fase-1">
+<h3 id="t-fase-1"><span>1</span> Formular la pregunta y explorar antecedentes</h3>
+<div>
+<p>Utiliza la investigación profunda para explorar el contexto, contrastar perspectivas y convertir una inquietud en preguntas. Producto: pregunta provisional y antecedentes documentados. Comprueba las fuentes originales y distingue evidencia académica de información web.</p>
+<p class="dir-cuidar"><strong>Qué cuidar:</strong> contraste de coherencia sin delegar el problema ni el alcance.</p>
+<details class="dir-grupo"><summary>Exploración y búsqueda profunda <span>4 herramientas</span></summary>
+<table class="dir-tabla"><thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué usarla</th><th scope="col">Criterio de uso</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://storm.genie.stanford.edu/" target="_blank" rel="noreferrer noopener">STORM</a></th><td data-l="Para qué usarla">Investiga un tema en la web desde varias perspectivas y genera un esquema y un borrador con citas.</td><td data-l="Criterio de uso">Prototipo de Stanford para síntesis y preescritura; usa fuentes web, no solo literatura académica. No es una revisión sistemática ni texto listo para publicar. <a href="https://github.com/stanford-oval/storm" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.perplexity.ai/" target="_blank" rel="noreferrer noopener">Perplexity</a></th><td data-l="Para qué usarla">Busca información y produce respuestas o informes con enlaces a fuentes mediante sus modos de búsqueda e investigación.</td><td data-l="Criterio de uso">Incluye web general: no tratar sus resultados como corpus exclusivamente académico. Acceso y límites dependen del plan. <a href="https://www.perplexity.ai/help-center/en/articles/10352901-what-is-perplexity-pro" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://chatgpt.com/" target="_blank" rel="noreferrer noopener">ChatGPT · Deep research</a></th><td data-l="Para qué usarla">Planifica búsquedas de varias etapas y sintetiza fuentes web, archivos y recursos autorizados en informes con enlaces.</td><td data-l="Criterio de uso">Función de ChatGPT, no base bibliográfica académica exclusiva. Disponibilidad y límites por cuenta y plan; comprobar citas y cobertura. <a href="https://help.openai.com/en/articles/10500283-search-in-chatgpt" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://gemini.google.com/" target="_blank" rel="noreferrer noopener">Gemini · Deep Research</a></th><td data-l="Para qué usarla">Elabora un plan de investigación y un informe a partir de búsqueda web y otras fuentes seleccionadas.</td><td data-l="Criterio de uso">Función de Gemini con límites diarios y por plan. Por defecto usa Google Search; fuentes conectadas requieren autorización. <a href="https://support.google.com/gemini/answer/15719111" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+</tbody></table></details>
+</div>
+</section>
+<section class="dir-fase" id="ia-fase-2" aria-labelledby="t-fase-2">
+<h3 id="t-fase-2"><span>2</span> Revisar la literatura y organizar la evidencia</h3>
+<div>
+<p>Encadena búsqueda, descubrimiento por citas, cribado, extracción y lectura. Producto: estrategia registrada, corpus de estudios y matriz de evidencia. Documenta bases, consultas, fechas, criterios, exclusiones y decisiones del equipo.</p>
+<p class="dir-cuidar"><strong>Qué cuidar:</strong> cribado y lectura crítica verificando siempre la fuente original.</p>
+<details class="dir-grupo"><summary>Buscar estudios y contrastar citas <span>15 herramientas</span></summary>
+<table class="dir-tabla"><thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué usarla</th><th scope="col">Criterio de uso</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://consensus.app/" target="_blank" rel="noreferrer noopener">Consensus</a></th><td data-l="Para qué usarla">Busca estudios y sintetiza respuestas con referencias para explorar acuerdos, diferencias y vacíos.</td><td data-l="Criterio de uso">Puede incluir preprints; aplicar filtros y revisar los originales. Funciones y cupos dependen del plan. <a href="https://help.consensus.app/en/articles/9922673-how-consensus-works" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://elicit.com/" target="_blank" rel="noreferrer noopener">Elicit</a></th><td data-l="Para qué usarla">Apoya la búsqueda, el cribado y la extracción de datos de estudios mediante tablas e informes citados.</td><td data-l="Criterio de uso">No equivale por sí solo a una revisión sistemática completa; documentar estrategia y decisiones. Planes y límites variables.</td></tr>
+<tr><th scope="row"><a href="https://www.semanticscholar.org/" target="_blank" rel="noreferrer noopener">Semantic Scholar</a></th><td data-l="Para qué usarla">Buscador académico con recomendaciones, conexiones de citas y ayudas para comprender artículos.</td><td data-l="Criterio de uso">Búsqueda abierta; cuenta para biblioteca y alertas. Texto completo sujeto a disponibilidad y derechos. <a href="https://webflow.semanticscholar.org/faq" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://scite.ai/" target="_blank" rel="noreferrer noopener">Scite</a></th><td data-l="Para qué usarla">Explora cómo se citan los trabajos y ofrece un asistente con respuestas enlazadas a literatura.</td><td data-l="Criterio de uso">La clasificación de citas no valida automáticamente un hallazgo. Acceso por plan o licencia. Incluye otros tipos documentales.</td></tr>
+<tr><th scope="row"><a href="https://scispace.com/" target="_blank" rel="noreferrer noopener">SciSpace</a></th><td data-l="Para qué usarla">Reúne búsqueda de artículos, conversación con PDF, revisión de literatura y extracción de información.</td><td data-l="Criterio de uso">Revisar citas y pasajes; acceso y funciones dependen del plan. No usar detectores de IA para diagnosticar autoría.</td></tr>
+<tr><th scope="row"><a href="https://www.undermind.ai/" target="_blank" rel="noreferrer noopener">Undermind</a></th><td data-l="Para qué usarla">Realiza búsquedas iterativas de literatura y ayuda a organizar y sintetizar los trabajos recuperados.</td><td data-l="Criterio de uso">El alcance y texto completo dependen de cobertura, acceso abierto y documentos aportados. Cupos según plan.</td></tr>
+<tr><th scope="row"><a href="https://keenious.com/" target="_blank" rel="noreferrer noopener">Keenious</a></th><td data-l="Para qué usarla">Ayuda a encontrar publicaciones y explorar áreas relacionadas; explica pasajes y conceptos de artículos.</td><td data-l="Criterio de uso">Es apoyo al descubrimiento y la lectura, no sustituto de evaluar las fuentes. Incluye artículos, libros, preprints y congresos. <a href="https://keenious.com/landing" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.paperdigest.org/" target="_blank" rel="noreferrer noopener">Paper Digest</a></th><td data-l="Para qué usarla">Ofrece revisión temática, alertas, lectura de PDF y comparación de estudios en matrices.</td><td data-l="Criterio de uso">Distinguir sus servicios y condiciones de acceso; no asumir que todo funciona con el mismo modelo ni que carece de errores.</td></tr>
+<tr><th scope="row"><a href="https://answerthis.io/" target="_blank" rel="noreferrer noopener">AnswerThis</a></th><td data-l="Para qué usarla">Apoya búsqueda, síntesis y organización de literatura con citas y registros del proceso de revisión.</td><td data-l="Criterio de uso">Sus funciones PRISMA requieren decisiones y comprobación del investigador; no garantizan cumplimiento automático. Planes variables.</td></tr>
+<tr><th scope="row"><a href="https://www.elsevier.com/products/scopus/scopus-ai" target="_blank" rel="noreferrer noopener">Scopus AI / Scopus with AI</a></th><td data-l="Para qué usarla">Explora temas mediante consultas en lenguaje natural, síntesis referenciadas y mapas basados en Scopus.</td><td data-l="Criterio de uso">Nombre actual del proveedor: Scopus with AI. Requiere acceso contratado; las síntesis usan metadatos y resúmenes, no una lectura universal del texto completo.</td></tr>
+<tr><th scope="row"><a href="https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/web-of-science-research-assistant/" target="_blank" rel="noreferrer noopener">Web of Science Research Assistant</a></th><td data-l="Para qué usarla">Guía búsquedas, revisiones y exploración de tendencias y conexiones con datos de Web of Science.</td><td data-l="Criterio de uso">Requiere suscripción institucional al asistente; verificar si la biblioteca dispone de ella.</td></tr>
+<tr><th scope="row"><a href="https://knowledge.exlibrisgroup.com/Primo/Product_Materials/001_Next_Discovery_Experience_%28NDE%29/Primo_Research_Assistant" target="_blank" rel="noreferrer noopener">Primo Research Assistant</a></th><td data-l="Para qué usarla">Responde preguntas de investigación con fuentes del catálogo y del índice de descubrimiento de la biblioteca.</td><td data-l="Criterio de uso">Se accede desde el Primo de una institución que lo habilite; requiere identificación y tiene límites. No es un buscador público autónomo. <a href="https://knowledge.exlibrisgroup.com/Primo/Product_Documentation/020Primo_VE/Primo_VE_%28English%29/015_Getting_Started_with_Primo_Research_Assistant?v=203" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.dimensions.ai/products/artificial-intelligence/" target="_blank" rel="noreferrer noopener">Dimensions · funciones de IA</a></th><td data-l="Para qué usarla">Añade síntesis y consultas asistidas a la exploración de publicaciones y datos relacionados con investigación.</td><td data-l="Criterio de uso">Dimensions AI no es un producto único: distinguir AI Summarization, Research GPT y Analytics. Algunas funciones son abiertas; otras dependen de licencia.</td></tr>
+<tr><th scope="row"><a href="https://asta.allen.ai/" target="_blank" rel="noreferrer noopener">Ai2 Asta</a></th><td data-l="Para qué usarla">Integra agentes para encontrar artículos, sintetizar literatura y apoyar análisis de datos.</td><td data-l="Criterio de uso">Distinguir la aplicación de los recursos abiertos y benchmarks. Funciones experimentales y cupos; verificar todas las referencias. <a href="https://allenai.org/asta/agents" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.bohrium.com/" target="_blank" rel="noreferrer noopener">Bohrium · Science Navigator</a></th><td data-l="Para qué usarla">Combina búsqueda de artículos, consultas científicas y síntesis; su modo AI Mentor organiza tareas y fuentes.</td><td data-l="Criterio de uso">Bohrium es una plataforma más amplia. Science Navigator puede combinar artículos, patentes, enciclopedia y web; no toda fuente es revisada por pares. <a href="https://www.bohrium.com/en/blog/product-updates/ai-mentor-mode-science-navigator-upgrade/" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+</tbody></table></details>
+<details class="dir-grupo"><summary>Explorar redes de literatura <span>4 herramientas</span></summary>
+<table class="dir-tabla"><thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué usarla</th><th scope="col">Criterio de uso</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.connectedpapers.com/" target="_blank" rel="noreferrer noopener">Connected Papers</a></th><td data-l="Para qué usarla">Construye un mapa de trabajos similares a partir de un artículo de partida.</td><td data-l="Criterio de uso">El grafo es de similitud, no un árbol directo de citas; cobertura y cupos condicionan resultados. <a href="https://www.connectedpapers.com/about" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.researchrabbit.ai/" target="_blank" rel="noreferrer noopener">ResearchRabbit</a></th><td data-l="Para qué usarla">Descubre literatura relacionada y visualiza conexiones a partir de artículos y colecciones.</td><td data-l="Criterio de uso">Complementa búsquedas bibliográficas; no garantiza exhaustividad. Cuenta y condiciones según servicio.</td></tr>
+<tr><th scope="row"><a href="https://www.litmaps.com/" target="_blank" rel="noreferrer noopener">Litmaps</a></th><td data-l="Para qué usarla">Permite descubrir artículos, visualizar sus relaciones y seguir nuevas publicaciones.</td><td data-l="Criterio de uso">Mapas, seguimiento y colaboración pueden tener límites según plan.</td></tr>
+<tr><th scope="row"><a href="https://incitefulmed.com/academic/" target="_blank" rel="noreferrer noopener">Inciteful Academic</a></th><td data-l="Para qué usarla">Explora redes de citación para encontrar artículos similares, trabajos relevantes y conexiones.</td><td data-l="Criterio de uso">No es Inciteful Med, la versión clínica. Herramientas centrales abiertas con límites de uso razonable. <a href="https://incitefulmed.com/academic/help/" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+</tbody></table></details>
+<details class="dir-grupo"><summary>Cribar, extraer, leer y organizar fuentes <span>13 herramientas</span></summary>
+<table class="dir-tabla"><thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué usarla</th><th scope="col">Criterio de uso</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://www.rayyan.ai/" target="_blank" rel="noreferrer noopener">Rayyan</a></th><td data-l="Para qué usarla">Organiza y criba referencias de revisiones de literatura, con colaboración y asistencia de IA.</td><td data-l="Criterio de uso">La selección final debe contrastarse con los criterios del protocolo. Las funciones varían según el plan.</td></tr>
+<tr><th scope="row"><a href="https://www.covidence.org/" target="_blank" rel="noreferrer noopener">Covidence</a></th><td data-l="Para qué usarla">Gestiona el flujo de una revisión sistemática: referencias, cribado, extracción, evaluación de calidad y exportación.</td><td data-l="Criterio de uso">Documenta cribado independiente y registro de decisiones; no sustituye el protocolo.</td></tr>
+<tr><th scope="row"><a href="https://asreview.nl/" target="_blank" rel="noreferrer noopener">ASReview</a></th><td data-l="Para qué usarla">Prioriza registros para el cribado mediante aprendizaje activo y permite simular flujos de revisión.</td><td data-l="Criterio de uso">Software abierto; requiere preparar el conjunto de registros y definir criterios de revisión y parada.</td></tr>
+<tr><th scope="row"><a href="https://about.nested-knowledge.com/" target="_blank" rel="noreferrer noopener">Nested Knowledge</a></th><td data-l="Para qué usarla">Integra búsqueda, cribado, etiquetado, extracción y síntesis visual para revisiones sistemáticas vivas.</td><td data-l="Criterio de uso">La web informativa oficial está en about.nested-knowledge.com; la aplicación principal requiere JavaScript.</td></tr>
+<tr><th scope="row"><a href="https://www.laser.ai/" target="_blank" rel="noreferrer noopener">LASER AI</a></th><td data-l="Para qué usarla">Apoya cribado, gestión de referencias y extracción de datos de texto y tablas con revisión humana.</td><td data-l="Criterio de uso">El proveedor presenta una plataforma de síntesis de evidencia; las sugerencias deben verificarse en la fuente.</td></tr>
+<tr><th scope="row"><a href="https://silvi.ai/" target="_blank" rel="noreferrer noopener">Silvi</a></th><td data-l="Para qué usarla">Importa estudios, permite cribado colaborativo y extrae datos con resaltados vinculados al PDF.</td><td data-l="Criterio de uso">La extracción con IA se presenta como propuesta corregible por el investigador.</td></tr>
+<tr><th scope="row"><a href="https://www.distillersr.com/products/distillersr-systematic-review-software" target="_blank" rel="noreferrer noopener">DistillerSR</a></th><td data-l="Para qué usarla">Centraliza revisiones de literatura con cribado, extracción de evidencia y seguimiento de decisiones.</td><td data-l="Criterio de uso">Ofrece flujos automatizados y con intervención humana; las decisiones automáticas necesitan revisión.</td></tr>
+<tr><th scope="row"><a href="https://www.sysrev.com/" target="_blank" rel="noreferrer noopener">Sysrev</a></th><td data-l="Para qué usarla">Permite revisión colaborativa de documentos, etiquetado y extracción asistida con comparación entre IA y humanos.</td><td data-l="Criterio de uso">El Auto-labeler tiene requisitos de cuenta y cobro de uso. <a href="https://help.sysrev.com/en/article/overview-of-sysrevs-auto-labeling-capabilities" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.scholarcy.com/" target="_blank" rel="noreferrer noopener">Scholarcy</a></th><td data-l="Para qué usarla">Convierte documentos en fichas de resumen interactivas y ayuda a organizar y examinar lecturas.</td><td data-l="Criterio de uso">Los resúmenes y puntos destacados son apoyos para volver al documento, no reemplazos de su lectura.</td></tr>
+<tr><th scope="row"><a href="https://notebook.google/" target="_blank" rel="noreferrer noopener">Gemini Notebook (antes NotebookLM)</a></th><td data-l="Para qué usarla">Organiza fuentes y permite consultarlas, resumirlas y trabajar con notas mediante respuestas apoyadas en el material seleccionado.</td><td data-l="Criterio de uso">Responde con las fuentes, el historial y las notas que eliges, y puede dar respuestas inexactas. Verificar citas y contenido. <a href="https://support.google.com/gemininotebook/answer/16269187?hl=en" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://readwise.io/read" target="_blank" rel="noreferrer noopener">Readwise Reader</a></th><td data-l="Para qué usarla">Reúne artículos, PDFs, libros, boletines y otros materiales de lectura, con anotación y exportación de destacados.</td><td data-l="Criterio de uso">Distinguir Reader del servicio general Readwise. Los destacados pueden sincronizarse con apps de notas.</td></tr>
+<tr><th scope="row"><a href="https://glasp.co/" target="_blank" rel="noreferrer noopener">Glasp</a></th><td data-l="Para qué usarla">Permite resaltar páginas y PDFs, organizar anotaciones y usar funciones de consulta y resumen con IA.</td><td data-l="Criterio de uso">Es un resaltador social: revisar la visibilidad y opciones de privacidad antes de guardar material no público.</td></tr>
+<tr><th scope="row"><a href="https://obsidian.md/" target="_blank" rel="noreferrer noopener">Obsidian</a></th><td data-l="Para qué usarla">Organiza fuentes, notas de lectura, conceptos y preguntas en una base de notas conectadas que acompaña la escritura.</td><td data-l="Criterio de uso">Notas en una bóveda local. Las integraciones de IA son opcionales; sus complementos pueden conectarse a servicios externos. Revisa permisos y destino de los datos. <a href="https://help.obsidian.md/Files+and+folders/Manage+vaults" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+</tbody></table></details>
+</div>
+</section>
+<section class="dir-fase" id="ia-fase-3" aria-labelledby="t-fase-3">
+<h3 id="t-fase-3"><span>3</span> Diseñar la metodología y los instrumentos</h3>
+<div>
+<p>Retoma la evidencia reunida para justificar el enfoque, las técnicas, la selección de casos y los instrumentos. Usa la <a href="https://investigium.github.io/libro-prompts-matriz/" target="_blank" rel="noreferrer noopener">matriz de coherencia</a> y compara alternativas en el <a href="https://elverchaparrolab.github.io/qualitative-analysis/" target="_blank" rel="noreferrer noopener">laboratorio de modelos de análisis cualitativo</a>. Producto: diseño e instrumentos argumentados. La elección metodológica corresponde al investigador; una lista de herramientas no sustituye el diseño.</p>
+<p class="dir-cuidar"><strong>Qué cuidar:</strong> coherencia entre enfoque, participantes, técnica y análisis.</p>
+</div>
+</section>
+<section class="dir-fase" id="ia-fase-4" aria-labelledby="t-fase-4">
+<h3 id="t-fase-4"><span>4</span> Recoger, transcribir y preparar los datos</h3>
+<div>
+<p>Distingue transcripción, organización documental y entrevistas moderadas por IA. Producto: corpus revisado, con localizadores y permisos de uso. Revisa las transcripciones contra el registro original y declara si una interacción fue moderada por IA. Comprueba dónde se procesan los archivos y quién puede acceder a ellos.</p>
+<p class="dir-cuidar"><strong>Qué cuidar:</strong> protección ética: ningún corpus sensible se sube a APIs públicas.</p>
+<details class="dir-grupo"><summary>Producción y preparación del corpus <span>16 herramientas</span></summary>
+<table class="dir-tabla"><thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué usarla</th><th scope="col">Criterio de uso</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://journaliststudio.google.com/pinpoint/about/es_es/" target="_blank" rel="noreferrer noopener">Google Pinpoint</a></th><td data-l="Para qué usarla">Permite buscar en colecciones de documentos y transcribir grabaciones de audio y video.</td><td data-l="Criterio de uso">Transcripción de apoyo; revisar manualmente los fragmentos citados antes de codificar o analizar.</td></tr>
+<tr><th scope="row"><a href="https://qualz.ai/" target="_blank" rel="noreferrer noopener">Qualz.ai</a></th><td data-l="Para qué usarla">Realiza entrevistas de voz moderadas por IA y encuestas con repreguntas, y ofrece análisis de respuestas.</td><td data-l="Criterio de uso">Combina recogida y análisis; informar al participante del uso de un moderador automatizado.</td></tr>
+<tr><th scope="row"><a href="https://speakai.co/" target="_blank" rel="noreferrer noopener">Speak AI</a></th><td data-l="Para qué usarla">Transcribe audio y video y permite consultar y analizar conversaciones mediante herramientas de IA.</td><td data-l="Criterio de uso">Plataforma de inteligencia conversacional con aplicaciones de investigación y comerciales.</td></tr>
+<tr><th scope="row"><a href="https://reduct.video/" target="_blank" rel="noreferrer noopener">Reduct.Video</a></th><td data-l="Para qué usarla">Convierte audio y video en transcripciones buscables y permite anotar, etiquetar y editar fragmentos desde el texto.</td><td data-l="Criterio de uso">Útil para organizar evidencias audiovisuales; no equiparar edición de clips con interpretación cualitativa.</td></tr>
+<tr><th scope="row"><a href="https://qualitati.com/" target="_blank" rel="noreferrer noopener">QualiTaTi</a></th><td data-l="Para qué usarla">Combina entrevistas moderadas por IA, encuestas conversacionales y análisis temático asistido con citas.</td><td data-l="Criterio de uso">Distinguir la recogida automatizada del análisis revisado por el investigador. <a href="https://about.qualitati.com/" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://www.audiotranskription.de/en/" target="_blank" rel="noreferrer noopener">f4 (audiotranskription)</a></th><td data-l="Para qué usarla">Integra transcripción automática o manual, corrección de textos y análisis cualitativo con códigos y memorandos.</td><td data-l="Criterio de uso">Las funciones de transcripción automática y análisis tienen condiciones de procesamiento distintas.</td></tr>
+<tr><th scope="row"><a href="https://conveo.ai/" target="_blank" rel="noreferrer noopener">Conveo</a></th><td data-l="Para qué usarla">Realiza entrevistas moderadas por IA y organiza su análisis para investigación de usuarios y mercados.</td><td data-l="Criterio de uso">Informar sobre la moderación automatizada y revisar las síntesis.</td></tr>
+<tr><th scope="row"><a href="https://outset.ai/" target="_blank" rel="noreferrer noopener">Outset</a></th><td data-l="Para qué usarla">Conduce entrevistas moderadas por IA y sintetiza respuestas para estudios de usuarios.</td><td data-l="Criterio de uso">Distinguir respuestas de participantes humanos de funciones de simulación o “digital twins”.</td></tr>
+<tr><th scope="row"><a href="https://www.remesh.ai/" target="_blank" rel="noreferrer noopener">Remesh</a></th><td data-l="Para qué usarla">Organiza conversaciones grupales en vivo o asincrónicas y utiliza IA para explorar sus respuestas.</td><td data-l="Criterio de uso">Las modalidades disponibles dependen del producto contratado.</td></tr>
+<tr><th scope="row"><a href="https://www.discuss.io/" target="_blank" rel="noreferrer noopener">Discuss</a></th><td data-l="Para qué usarla">Gestiona estudios y sesiones cualitativas e incorpora funciones de consulta y síntesis asistida por IA.</td><td data-l="Criterio de uso">La plataforma combina opciones de investigación moderada y automatizada; comprobar cada modalidad.</td></tr>
+<tr><th scope="row"><a href="https://www.strella.io/" target="_blank" rel="noreferrer noopener">Strella</a></th><td data-l="Para qué usarla">Automatiza entrevistas moderadas por IA y facilita la síntesis y consulta de transcripciones.</td><td data-l="Criterio de uso">Orientada a investigación de clientes; revisar citas y hallazgos generados.</td></tr>
+<tr><th scope="row"><a href="https://www.koji.so/" target="_blank" rel="noreferrer noopener">Koji</a></th><td data-l="Para qué usarla">Diseña estudios y realiza entrevistas por voz o texto moderadas por IA, con síntesis y citas vinculadas a las respuestas.</td><td data-l="Criterio de uso">No lo confundas con otros productos llamados Koji. <a href="https://www.koji.so/docs" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://otter.ai/" target="_blank" rel="noreferrer noopener">Otter.ai</a></th><td data-l="Para qué usarla">Transcribe reuniones y entrevistas y organiza notas, resúmenes y consultas sobre las conversaciones.</td><td data-l="Criterio de uso">Revisar la transcripción antes de utilizarla como dato de investigación.</td></tr>
+<tr><th scope="row"><a href="https://trint.com/" target="_blank" rel="noreferrer noopener">Trint</a></th><td data-l="Para qué usarla">Transcribe audio y video y permite editar, buscar y resumir el material con herramientas de IA.</td><td data-l="Criterio de uso">Revisar nombres, citas y atribución de hablantes.</td></tr>
+<tr><th scope="row"><a href="https://sonix.ai/" target="_blank" rel="noreferrer noopener">Sonix</a></th><td data-l="Para qué usarla">Transcribe grabaciones y permite buscar y consultar conjuntamente audio, video y documentos.</td><td data-l="Criterio de uso">Las condiciones y funciones disponibles dependen del plan.</td></tr>
+<tr><th scope="row"><a href="https://www.happyscribe.com/" target="_blank" rel="noreferrer noopener">Happy Scribe</a></th><td data-l="Para qué usarla">Convierte audio y video en transcripciones editables y subtítulos, con opciones automáticas y de revisión humana.</td><td data-l="Criterio de uso">Distinguir transcripción automática de servicios revisados por personas.</td></tr>
+</tbody></table></details>
+</div>
+</section>
+<section class="dir-fase" id="ia-fase-5" aria-labelledby="t-fase-5">
+<h3 id="t-fase-5"><span>5</span> Analizar e interpretar los datos</h3>
+<div>
+<p>Elige entre cuadernos de análisis, CAQDAS, repositorios de investigación y analítica de comentarios según tu pregunta y el tipo de dato. Producto: evidencias localizables, códigos o relaciones revisadas y memorandos interpretativos. Los temas automáticos y el sentimiento computacional requieren interpretación situada.</p>
+<p class="dir-cuidar"><strong>Qué cuidar:</strong> codificación trazable con cita literal y decisión interpretativa humana.</p>
+<details class="dir-grupo"><summary>Análisis cualitativo y analítica de texto <span>29 herramientas</span></summary>
+<table class="dir-tabla"><thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué usarla</th><th scope="col">Criterio de uso</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://atlasti.com/ai-info" target="_blank" rel="noreferrer noopener">ATLAS.ti</a></th><td data-l="Para qué usarla">Organiza y codifica datos cualitativos y ofrece propuestas de códigos, resúmenes y consultas asistidas por IA.</td><td data-l="Criterio de uso">Revisar las propuestas del modelo; la activación de IA puede enviar contenidos a servicios externos.</td></tr>
+<tr><th scope="row"><a href="https://www.maxqda.com/about" target="_blank" rel="noreferrer noopener">MAXQDA (AI Assist y Tailwind)</a></th><td data-l="Para qué usarla">Ofrece análisis cualitativo y funciones de resumen, consulta y apoyo a la codificación mediante IA.</td><td data-l="Criterio de uso">AI Assist es un complemento de MAXQDA; Tailwind es una aplicación web independiente, no el mismo módulo. <a href="https://www.maxqda.com/blogpost/tailwind-introducing-ai-chat" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://lumivero.com/products/nvivo/" target="_blank" rel="noreferrer noopener">NVivo</a></th><td data-l="Para qué usarla">Software de análisis cualitativo con opciones de codificación, consulta y síntesis asistidas por IA.</td><td data-l="Criterio de uso">Distinguir NVivo Desktop de NVivo AI Cloud y comprobar las funciones incluidas en cada producto.</td></tr>
+<tr><th scope="row"><a href="https://delvetool.com/" target="_blank" rel="noreferrer noopener">Delve</a></th><td data-l="Para qué usarla">Codifica transcripciones y organiza códigos y hallazgos, con asistencia opcional de IA.</td><td data-l="Criterio de uso">Mantener la revisión e interpretación de códigos por parte del investigador.</td></tr>
+<tr><th scope="row"><a href="https://heymarvin.com/" target="_blank" rel="noreferrer noopener">Marvin (HeyMarvin)</a></th><td data-l="Para qué usarla">Centraliza entrevistas, notas y conocimiento de usuarios en un repositorio con análisis asistido por IA.</td><td data-l="Criterio de uso">Orientado principalmente a investigación de usuarios y conocimiento de clientes.</td></tr>
+<tr><th scope="row"><a href="https://www.looppanel.com/" target="_blank" rel="noreferrer noopener">Looppanel</a></th><td data-l="Para qué usarla">Organiza transcripciones, notas y evidencias de investigación de usuarios con análisis asistido por IA.</td><td data-l="Criterio de uso">Repositorio y análisis de investigación de usuarios.</td></tr>
+<tr><th scope="row"><a href="https://condens.io/" target="_blank" rel="noreferrer noopener">Condens</a></th><td data-l="Para qué usarla">Reúne grabaciones y notas, transcribe y organiza evidencias para elaborar hallazgos con asistencia de IA.</td><td data-l="Criterio de uso">Comprobar configuración y condiciones del procesamiento externo antes de cargar datos sensibles.</td></tr>
+<tr><th scope="row"><a href="https://www.coloop.ai/" target="_blank" rel="noreferrer noopener">CoLoop</a></th><td data-l="Para qué usarla">Analiza material cualitativo mediante consultas y matrices, vinculando hallazgos con evidencias del material.</td><td data-l="Criterio de uso">CoLoop 2.0 está anunciado en lista de espera.</td></tr>
+<tr><th scope="row"><a href="https://insight7.io/" target="_blank" rel="noreferrer noopener">Insight7</a></th><td data-l="Para qué usarla">Analiza conversaciones y llamadas para evaluar interacciones y mejorar procesos de atención.</td><td data-l="Criterio de uso">Su oferta actual se centra en centros de contacto, no en el análisis cualitativo académico.</td></tr>
+<tr><th scope="row"><a href="https://caplena.com/en" target="_blank" rel="noreferrer noopener">Caplena</a></th><td data-l="Para qué usarla">Codifica respuestas abiertas y comentarios con IA y permite ajustar el marco de códigos y comparar segmentos.</td><td data-l="Criterio de uso">Orientada a comentarios de clientes y encuestas; revisar las categorías sugeridas.</td></tr>
+<tr><th scope="row"><a href="https://www.leximancer.com/" target="_blank" rel="noreferrer noopener">Leximancer</a></th><td data-l="Para qué usarla">Extrae conceptos de colecciones de texto y representa sus relaciones mediante mapas conceptuales y temáticos.</td><td data-l="Criterio de uso">Minería textual automatizada; según su web, no utiliza LLM, así que no es un asistente generativo.</td></tr>
+<tr><th scope="row"><a href="https://provalisresearch.com/products/qualitative-data-analysis-software/qda-miner-features/" target="_blank" rel="noreferrer noopener">QDA Miner</a></th><td data-l="Para qué usarla">Organiza y codifica textos e imágenes y ofrece recuperación y análisis asistido por IA según versión y configuración.</td><td data-l="Criterio de uso">Distinguir la versión completa de QDA Miner Lite; las opciones de modelos locales y API requieren configuración. <a href="https://provalisresearch.com/products/qualitative-data-analysis-software/qda-miner-whats-new/" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://qualcoder.wordpress.com/" target="_blank" rel="noreferrer noopener">QualCoder</a></th><td data-l="Para qué usarla">CAQDAS de código abierto para organizar y codificar materiales, con funciones opcionales de IA.</td><td data-l="Criterio de uso">El procesamiento de IA depende del proveedor y la configuración; no asumir que toda función de IA es local.</td></tr>
+<tr><th scope="row"><a href="https://www.canvs.ai/" target="_blank" rel="noreferrer noopener">Canvs AI</a></th><td data-l="Para qué usarla">Analiza respuestas abiertas y comentarios para explorar temas y expresiones emocionales en los textos.</td><td data-l="Criterio de uso">Las etiquetas de emoción son inferencias textuales, no diagnósticos sobre las personas.</td></tr>
+<tr><th scope="row"><a href="https://relativeinsight.com/" target="_blank" rel="noreferrer noopener">Relative Insight</a></th><td data-l="Para qué usarla">Compara el lenguaje de conjuntos de comentarios y respuestas para identificar diferencias y patrones textuales.</td><td data-l="Criterio de uso">Las diferencias lingüísticas no constituyen por sí mismas prueba de causalidad.</td></tr>
+<tr><th scope="row"><a href="https://www.kapiche.com/" target="_blank" rel="noreferrer noopener">Kapiche</a></th><td data-l="Para qué usarla">Agrupa y explora comentarios, encuestas y conversaciones mediante temas y enriquecimientos asistidos por IA.</td><td data-l="Criterio de uso">Orientada a análisis de comentarios y experiencia de clientes.</td></tr>
+<tr><th scope="row"><a href="https://chattermill.com/" target="_blank" rel="noreferrer noopener">Chattermill</a></th><td data-l="Para qué usarla">Clasifica comentarios de encuestas, reseñas y conversaciones para explorar temas y patrones de experiencia.</td><td data-l="Criterio de uso">Orientada a experiencia de clientes y análisis de comentarios.</td></tr>
+<tr><th scope="row"><a href="https://www.displayr.com/" target="_blank" rel="noreferrer noopener">Displayr</a></th><td data-l="Para qué usarla">Integra análisis de encuestas, analítica de texto y elaboración de tablas, visualizaciones e informes con asistencia de IA.</td><td data-l="Criterio de uso">Permite relacionar respuestas abiertas con resultados de encuestas; no es exclusivamente CAQDAS.</td></tr>
+<tr><th scope="row"><a href="https://www.qualtrics.com/support/survey-platform/data-and-analysis-module/text-iq/text-iq-functionality/" target="_blank" rel="noreferrer noopener">Qualtrics Text iQ</a></th><td data-l="Para qué usarla">Asigna temas a respuestas abiertas y ofrece análisis de sentimiento y visualizaciones según la licencia.</td><td data-l="Criterio de uso">Las funciones de Text iQ básico y avanzado y sus idiomas admitidos difieren.</td></tr>
+<tr><th scope="row"><a href="https://www.codeitsoftware.com/" target="_blank" rel="noreferrer noopener">codeit</a></th><td data-l="Para qué usarla">Construye y refina marcos de códigos y autocodifica respuestas abiertas con supervisión humana.</td><td data-l="Criterio de uso">Orientada a codificación de respuestas abiertas en investigación de mercados.</td></tr>
+<tr><th scope="row"><a href="https://blix.ai/" target="_blank" rel="noreferrer noopener">Blix</a></th><td data-l="Para qué usarla">Codifica respuestas abiertas y comentarios con IA y ayuda a elaborar resúmenes e informes.</td><td data-l="Criterio de uso">Orientada a comentarios y encuestas.</td></tr>
+<tr><th scope="row"><a href="https://ascribe.voxco.com/" target="_blank" rel="noreferrer noopener">Ascribe</a></th><td data-l="Para qué usarla">Apoya la codificación de respuestas abiertas y la analítica textual mediante extracción de temas, consultas y revisión de códigos.</td><td data-l="Criterio de uso">La página actual utiliza la marca “Ascribe by Discuss”, aunque conserva un dominio de Voxco.</td></tr>
+<tr><th scope="row"><a href="https://www.sentisum.com/" target="_blank" rel="noreferrer noopener">SentiSum</a></th><td data-l="Para qué usarla">Analiza conversaciones y comentarios de clientes para explorar problemas recurrentes, temas y señales de experiencia.</td><td data-l="Criterio de uso">La oferta actual destaca servicios financieros y atención al cliente.</td></tr>
+<tr><th scope="row"><a href="https://www.enterpret.com/" target="_blank" rel="noreferrer noopener">Enterpret</a></th><td data-l="Para qué usarla">Clasifica comentarios de clientes mediante taxonomías adaptativas y conecta los temas con su contexto y sus fuentes.</td><td data-l="Criterio de uso">Orientada al conocimiento de clientes y decisiones de producto.</td></tr>
+<tr><th scope="row"><a href="https://infranodus.com/" target="_blank" rel="noreferrer noopener">InfraNodus</a></th><td data-l="Para qué usarla">Representa textos como redes para explorar agrupaciones, conexiones y posibles vacíos, con apoyo de IA.</td><td data-l="Criterio de uso">Un vacío de conexión en un grafo no demuestra por sí solo un vacío científico.</td></tr>
+<tr><th scope="row"><a href="https://www.aureliuslab.com/" target="_blank" rel="noreferrer noopener">Aurelius</a></th><td data-l="Para qué usarla">Organiza notas y evidencias en un repositorio y ofrece resúmenes y temas mediante AI Assist.</td><td data-l="Criterio de uso">Algunas funciones entre varios conjuntos están anunciadas como próximas. <a href="https://www.aureliuslab.com/features" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://userbit.com/" target="_blank" rel="noreferrer noopener">UserBit</a></th><td data-l="Para qué usarla">Organiza investigación de usuarios, transcribe grabaciones y propone etiquetas, resúmenes y hallazgos mediante IA.</td><td data-l="Criterio de uso">La documentación exige revisar los resultados de las automatizaciones. <a href="https://userbit.com/content/docs/automations" target="_blank" rel="noreferrer noopener">Documentación</a>.</td></tr>
+<tr><th scope="row"><a href="https://orangedatamining.com/" target="_blank" rel="noreferrer noopener">Orange Data Mining</a></th><td data-l="Para qué usarla">Software visual de código abierto para minería de datos, con extensiones de minería de texto y análisis de redes.</td><td data-l="Criterio de uso">Herramienta computacional por flujos visuales; no es un asistente generativo ni un CAQDAS interpretativo.</td></tr>
+<tr><th scope="row"><a href="https://claude.com/product/claude-science" target="_blank" rel="noreferrer noopener">Claude Science (beta)</a></th><td data-l="Para qué usarla">Entorno científico que combina literatura, herramientas, código y análisis con trazabilidad de resultados.</td><td data-l="Criterio de uso">Aplicación beta, no un modelo ni solo un buscador. Especialmente preparada para ciencias de la vida. Requiere plan compatible; revisar tratamiento de datos y cómputo.</td></tr>
+</tbody></table></details>
+<p>Para trabajar con las herramientas propias del sitio, abre los <a href="https://elverchaparro.com/metodologias/#laboratorios">laboratorios de fenomenología, teoría fundamentada, investigación rizomática, modelos cualitativos y análisis crítico del discurso</a>. Revisa las condiciones de trabajo local o remoto de cada aplicación.</p>
+</div>
+</section>
+<section class="dir-fase" id="ia-fase-6" aria-labelledby="t-fase-6">
+<h3 id="t-fase-6"><span>6</span> Escribir, revisar y declarar el uso de IA</h3>
+<div>
+<p>Retoma los informes y notas de las fases anteriores. Puedes contrastar borradores con las herramientas de investigación profunda de la fase 1, revisar citas con Scite y volver a las fuentes en Gemini Notebook. Producto: informe con afirmaciones respaldadas y una declaración del uso de IA. Verifica cada referencia, conserva el rastro de las decisiones y mantén tu responsabilidad sobre la escritura.</p>
+<p class="dir-cuidar"><strong>Qué cuidar:</strong> voz autoral, verificación bibliográfica y transparencia metodológica.</p>
+</div>
+</section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/identidad/01-investiga-lab-color.svg" alt="Investiga Lab · Investigación cualitativa · Formación">
+        <p class="footer-meta">© junio de 2026, <strong>Elver Chaparro Cardozo</strong>. Responsable del sitio y del tratamiento de datos. Textos y materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Código bajo licencia <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.</p>
+        <p class="footer-meta">Investiga Lab™ es una marca de Elver Chaparro Cardozo. La marca, el logo, la identidad visual y las fotografías de personas no se incluyen en esas licencias. ATLAS.ti, ELAN, Bibliometrix y R son marcas de sus respectivos titulares, sin afiliación con Investiga Lab.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../privacidad/">Privacidad y datos</a>
+        <a href="../terminos/">Términos y aviso legal</a>
+        <a href="../">Inicio</a>
+        <a href="../laboratorios/">Laboratorios</a>
+        <a href="../cursos/">Cursos</a>
+        <a href="../recursos/">Otros recursos del sitio</a>
+        <a href="https://www.instagram.com/investiga.lab/" target="_blank" rel="me noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
