@@ -1053,3 +1053,15 @@ html, body, .site-header, .hero, .sec, main { background: #FFFFFF !important; }
 .aviso-contacto,.tend-aviso{font-family:var(--sans);font-size:14px;color:var(--muted);margin:14px 0 0}
 .gancho .tend-aviso{grid-column:2}
 @media (max-width:860px){.gancho .tend-aviso{grid-column:1}}
+
+/* Cursos: fichas de herramientas con logotipo y resultados de aprendizaje */
+#herramientas-ia { scroll-margin-top: 80px; }
+.card.ficha { cursor: default; }
+.card.ficha .card-software { align-items: center; height: 56px; padding: 10px 14px; margin: 0 0 18px; box-sizing: border-box; }
+.card.ficha .card-software img { width: auto; height: auto; max-height: 36px; max-width: 170px; }
+.card.ficha > p, .card.ficha > ul { flex: none !important; }
+.card.ficha p, .card.ficha li { color: var(--lab-txt); opacity: 1; }
+.card.ficha .ficha-res { margin: 10px 0 0; padding-top: 12px; border-top: 1px solid currentColor; }
+.card.ficha ul { margin: 0; padding-left: 18px; }
+.card.ficha li { font-size: 16px; line-height: 1.45; margin-bottom: 6px; }
+@media (min-width: 1000px) { .cards.fichas-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
