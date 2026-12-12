@@ -8,11 +8,11 @@
   const prev = f.querySelector("[data-prev]"), next = f.querySelector("[data-next]");
   const wa = f.querySelector("[data-wa]"), mail = f.querySelector("[data-mail]");
   const pre = document.getElementById("cot-text");
-  let i = 0;
+  let i = 0, touched = false;
 
   // ?servicio=... preselecciona una opción
   // ?oferta=asesoria|tesis|curso (desde servicios/) preselecciona la oferta
-  const OFERTAS = { asesoria: "Asesoría metodológica por sesión", tesis: "Acompañamiento de tesis cualitativa (paquete)", curso: "Curso: declaración y trazabilidad del uso de la IA" };
+  const OFERTAS = { asesoria: "Asesoría metodológica por sesión", tesis: "Acompañamiento de tesis cualitativa de posgrado", curso: "Curso: declaración y trazabilidad del uso de la IA" };
   const oferta = OFERTAS[new URLSearchParams(location.search).get("oferta")];
   if (oferta) { const r = [...f.servicio].find(x => x.value === oferta); if (r) r.checked = true; }
   const pre_s = new URLSearchParams(location.search).get("servicio");
@@ -26,6 +26,7 @@
     const last = i === steps.length - 1;
     next.hidden = last;
     err.textContent = "";
+    touched = false;
     if (last) build(); else { wa.hidden = mail.hidden = true; f.querySelector(".cot-preview").hidden = true; }
   }
   function valid() {
@@ -62,12 +63,12 @@
     const hasName = !!v("nombre"), auth = f.autorizo.checked;
     const ok = hasName && auth;
     wa.hidden = mail.hidden = !ok;
-    err.textContent = ok ? "" : !hasName ? "Escribe tu nombre para armar el mensaje." : "Marca la autorización de tratamiento de datos para enviar el mensaje.";
+    err.textContent = ok || !touched ? "" : !hasName ? "Escribe tu nombre para armar el mensaje." : "Marca la autorización de tratamiento de datos para enviar el mensaje.";
   }
   next.onclick = () => { if (!valid()) return; i++; show(); steps[i].querySelector("input,select,textarea")?.focus(); };
   prev.onclick = () => { i--; show(); };
-  f.addEventListener("change", () => { if (i === steps.length - 1) build(); });
-  f.addEventListener("input", () => { if (i === steps.length - 1) build(); });
+  f.addEventListener("change", () => { if (i === steps.length - 1) { touched = true; build(); } });
+  f.addEventListener("input", () => { if (i === steps.length - 1) { touched = true; build(); } });
   f.addEventListener("submit", e => e.preventDefault());
   show();
 })();
