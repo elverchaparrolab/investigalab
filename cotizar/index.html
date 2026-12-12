@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="../assets/fuentes/fuentes.css">
   <link rel="stylesheet" href="../styles.css?v=20261210i">
 <script src="../assets/menu.js?v=20261209d" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="PENDIENTE-UMAMI-ID" data-domains="investigalab.com"></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -68,7 +69,10 @@
           <fieldset class="cot-step" data-step="1">
             <legend>Paso 1 de 4 · ¿Qué quieres cotizar?</legend>
             <div class="cot-options">
-              <label class="cot-opt"><input type="radio" name="servicio" value="Curso de software especializado" required><span><b>Curso de software especializado</b>ATLAS.ti, Bibliometrix, ELAN, codificación cualitativa</span></label>
+              <label class="cot-opt"><input type="radio" name="servicio" value="Asesoría metodológica por sesión" required><span><b>Asesoría metodológica por sesión</b>Una o varias sesiones sobre una duda concreta de tu investigación</span></label>
+              <label class="cot-opt"><input type="radio" name="servicio" value="Acompañamiento de tesis cualitativa (paquete)"><span><b>Acompañamiento de tesis (paquete)</b>Diagnóstico y paquete de sesiones para tu tesis de posgrado</span></label>
+              <label class="cot-opt"><input type="radio" name="servicio" value="Curso: declaración y trazabilidad del uso de la IA"><span><b>Curso: declaración y trazabilidad de la IA</b>Cohorte de 4 semanas, fecha por anunciar</span></label>
+              <label class="cot-opt"><input type="radio" name="servicio" value="Curso de software especializado"><span><b>Curso de software especializado</b>ATLAS.ti, Bibliometrix, ELAN, codificación cualitativa</span></label>
               <label class="cot-opt"><input type="radio" name="servicio" value="Asesoría de tesis de maestría"><span><b>Asesoría de tesis de maestría</b>Del planteamiento al análisis y la sustentación</span></label>
               <label class="cot-opt"><input type="radio" name="servicio" value="Asesoría de tesis doctoral"><span><b>Asesoría de tesis doctoral</b>Diseño metodológico, análisis y escritura académica</span></label>
               <label class="cot-opt"><input type="radio" name="servicio" value="Acompañamiento a grupo de investigación"><span><b>Grupo de investigación</b>Proyectos, semilleros y productos de nuevo conocimiento</span></label>
@@ -132,8 +136,8 @@
           <div class="cot-nav">
             <button type="button" class="btn btn-outline" data-prev>Atrás</button>
             <button type="button" class="btn btn-primary" data-next>Siguiente</button>
-            <a class="btn btn-primary" data-wa hidden target="_blank" rel="noopener noreferrer">Enviar por WhatsApp ↗</a>
-            <a class="btn btn-outline" data-mail hidden>Enviar por correo</a>
+            <a class="btn btn-primary" data-wa data-umami-event="cotizar-whatsapp" hidden target="_blank" rel="noopener noreferrer">Enviar por WhatsApp ↗</a>
+            <a class="btn btn-outline" data-mail data-umami-event="cotizar-correo" hidden>Enviar por correo</a>
           </div>
         </form>
 
@@ -170,6 +174,6 @@
       </div>
     </div>
   </footer>
-  <script src="../assets/cotizar.js?v=20261210i" defer></script>
+  <script src="../assets/cotizar.js?v=20261212a" defer></script>
 </body>
 </html>

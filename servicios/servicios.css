@@ -1,0 +1,77 @@
+/* Prototipo T4: página servicios/. Se carga DESPUÉS de investigalab/styles.css (real).
+   Solo usa las variables de la identidad: tinta, rojo, blanco, gris de texto, filete. */
+.sv { --tinta:#17181A; --rojo:#992B25; --gris:#4F5258; --filete:#C9C5BB; }
+.sv-hero { padding: 72px 0 56px; }
+.sv-hero h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.08; max-width: 17em; margin: 0 0 22px; }
+.sv-hero .hero-lead { max-width: 36em; margin: 0; }
+
+/* Precio y llamada a la acción: mismo bloque en las dos variantes */
+.sv-precio { margin: 0; font: 600 15px/1.3 var(--sans); color: var(--gris); }
+.sv-precio b { display: block; font: 500 34px/1.1 var(--display); color: var(--tinta); letter-spacing: 0; margin-top: 2px; }
+.sv-precio small { display: block; font: 400 14px/1.35 var(--sans); color: var(--gris); margin-top: 4px; }
+.sv-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px; margin-top: 28px; }
+.sv-accion .btn { text-decoration: none; }
+
+/* Secuencias reales (pasos del acompañamiento, semanas del curso): lista numerada de verdad */
+.sv-pasos { margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.sv-pasos li { counter-increment: p; display: grid; grid-template-columns: 2.4em 1fr; gap: 0 8px; padding: 12px 0; border-top: 1px solid var(--filete); }
+.sv-pasos li::before { content: counter(p) "."; font: 500 22px/1.3 var(--display); color: var(--rojo); }
+.sv-pasos b { font-weight: 600; }
+.sv-pasos span { display: block; color: var(--gris); font-size: 17px; }
+.sv-dl { margin: 0; }
+.sv-dl div { display: grid; grid-template-columns: 11em 1fr; gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--filete); }
+.sv-dl dt { font: 600 15px/1.5 var(--sans); color: var(--gris); }
+.sv-dl dd { margin: 0; }
+.sv p { max-width: 36em; }
+.sv h2, .sv h3 { font-family: var(--display); font-weight: 500; }
+
+/* Cómo trabajamos */
+.sv-como h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; margin: 0 0 28px; }
+.sv-como dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; max-width: 60em; }
+.sv-como dt { font: 500 23px/1.2 var(--display); margin-top: 22px; }
+.sv-como dd { margin: 6px 0 0; color: var(--gris); max-width: 28em; }
+
+@media (max-width: 760px) {
+  .sv-hero { padding: 44px 0 36px; }
+  .sv-dl div { grid-template-columns: 1fr; gap: 2px; }
+  .sv-como dl { grid-template-columns: 1fr; }
+}
+
+/* Con "Servicios" el menú de 9 enlaces no cabe en una línea entre 901 y 1500 px: se compacta (propuesta para el CSS real) */
+@media (min-width: 901px) and (max-width: 1500px) { .nav { gap: 0; } .nav a { font-size: 14px; padding: 6px 7px; } }
+/* Variante A: filas editoriales. Cada oferta es un tramo con filete de tinta; el público va en el margen izquierdo. */
+.a-oferta { border-top: 1px solid var(--tinta); padding: 64px 0 72px; }
+.a-oferta > .wrap { display: grid; grid-template-columns: 1fr; gap: 0; }
+.a-oferta .a-para { font: 600 14px/1.4 var(--sans); color: var(--gris); margin: 0 0 12px; }
+.a-oferta h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; margin: 0 0 16px; max-width: 18em; }
+.a-cuerpo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 64px; margin-top: 8px; }
+.a-cuerpo > div > p:first-child { margin-top: 0; }
+@media (min-width: 1100px) {
+  .a-oferta > .wrap { grid-template-columns: var(--margen) minmax(0, 1fr); column-gap: var(--hueco); }
+  .a-oferta > .wrap > * { grid-column: 2; }
+  .a-oferta > .wrap > .a-para { grid-column: 1; grid-row: 1 / span 2; padding-top: .55em; margin: 0; }
+}
+@media (max-width: 960px) { .a-cuerpo { grid-template-columns: 1fr; gap: 24px; } }
+.a-lado { align-self: start; }
+.sv-como-a { border-top: 1px solid var(--tinta); padding: 64px 0 80px; }
+@media (min-width: 1100px) {
+  .sv-como-a > .wrap { display: grid; grid-template-columns: var(--margen) minmax(0, 1fr); column-gap: var(--hueco); }
+  .sv-como-a > .wrap > * { grid-column: 2; }
+  .sv-como-a .a-para { grid-column: 1; grid-row: 1; margin: 0; padding-top: .55em; font: 600 14px/1.4 var(--sans); color: var(--gris); }
+}
+.sv-como-a .a-para { font: 600 14px/1.4 var(--sans); color: var(--gris); margin: 0 0 12px; }
+
+/* Pendientes de cuenta (D4 agenda, D6 boletín) y bloques propios de la página real */
+.sv-nota { font: 400 14px/1.4 var(--sans); color: var(--gris); margin: 12px 0 0; max-width: 36em; }
+.sv-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.sv-acciones .btn { text-decoration: none; }
+.sv-pago { margin-top: 20px; }
+.sv-boletin { border-top: 1px solid var(--tinta); padding: 64px 0 72px; }
+.sv-boletin form { display: grid; gap: 14px; max-width: 34em; margin-top: 20px; }
+.sv-boletin label { display: grid; gap: 6px; font-weight: 600; }
+.sv-boletin input[type="email"] { font: inherit; padding: 12px 14px; border: 1px solid var(--tinta); border-radius: 0; background: #fff; }
+.sv-boletin label.sv-auth { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--gris); }
+.sv-boletin label.sv-auth input { margin-top: 5px; accent-color: var(--rojo); }
+.sv-boletin .btn { justify-self: start; }
+.sv-estado { min-height: 1.4em; margin: 0; color: var(--gris); }
+.sv-cupos { color: var(--gris); }

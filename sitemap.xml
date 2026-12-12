@@ -78,6 +78,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://investigalab.com/servicios/</loc></url>
   <url><loc>https://investigalab.com/cotizar/</loc></url>
   <url><loc>https://investigalab.com/privacidad/</loc></url>
   <url><loc>https://investigalab.com/terminos/</loc></url>

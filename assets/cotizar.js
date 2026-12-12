@@ -11,8 +11,12 @@
   let i = 0;
 
   // ?servicio=... preselecciona una opción
+  // ?oferta=asesoria|tesis|curso (desde servicios/) preselecciona la oferta
+  const OFERTAS = { asesoria: "Asesoría metodológica por sesión", tesis: "Acompañamiento de tesis cualitativa (paquete)", curso: "Curso: declaración y trazabilidad del uso de la IA" };
+  const oferta = OFERTAS[new URLSearchParams(location.search).get("oferta")];
+  if (oferta) { const r = [...f.servicio].find(x => x.value === oferta); if (r) r.checked = true; }
   const pre_s = new URLSearchParams(location.search).get("servicio");
-  if (pre_s) { const r = [...f.servicio].find(x => x.value.toLowerCase().includes(pre_s.toLowerCase())); if (r) r.checked = true; }
+  if (pre_s && !oferta) { const r = [...f.servicio].find(x => x.value.toLowerCase().includes(pre_s.toLowerCase())); if (r) r.checked = true; }
 
   f.classList.add("js");
   function show() {
