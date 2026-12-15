@@ -15,6 +15,33 @@
   const normDoi = d => String(d || "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim().toLowerCase();
   const normTitle = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
+  const STOPWORDS = new Set([
+    "a","al","algo","algunas","algunos","ante","como","cómo","con","contra","cual","cuál","cuales","cuando","cuándo","de","del","desde","donde","dónde","el","ella","ellas","ellos","en","entre","era","es","esa","ese","eso","esos","esta","está","estan","están","este","esto","estos","fue","ha","han","hasta","hay","la","las","le","les","lo","los","mas","más","me","mi","mis","muy","no","nos","o","para","pero","por","porque","qué","que","quien","quién","se","ser","si","sí","sin","sobre","su","sus","también","te","tiene","todo","todos","tu","tus","un","una","unas","uno","unos","y","ya","yo",
+    "about","an","and","are","as","at","be","by","can","do","does","for","from","how","in","into","is","it","its","of","on","or","that","the","their","this","to","was","what","when","where","which","who","why","with",
+    "afecta","influye","impacta","relacion","relación","uso","usos","papel","rol","entre"
+  ]);
+
+  function prepareQueries(raw, mode) {
+    const clean = raw.replace(/[¿?¡!]/g, " ").replace(/\s+/g, " ").trim();
+    if (mode === "boolean") {
+      const cr = clean
+        .replace(/\bNOT\s+("[^"]+"|\S+)/gi, (_, term) => "-" + term)
+        .replace(/\b(AND|OR)\b/gi, " ")
+        .replace(/[()]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      return { display: clean, bool: clean, crossref: cr || clean, interpreted: false };
+    }
+    const words = clean.split(" ").filter(w => w.length > 2 && !STOPWORDS.has(w.toLowerCase()));
+    const keywords = words.length >= 2 ? words.join(" ") : clean;
+    return {
+      display: clean,
+      bool: keywords,
+      crossref: keywords,
+      interpreted: keywords.toLowerCase() !== clean.toLowerCase()
+    };
+  }
+
   async function fetchJson(url) {
     const r = await fetch(url);
     if (r.status === 429) throw new Error("cupo");
@@ -27,11 +54,11 @@
     openalex: {
       name: "OpenAlex",
       url: "https://openalex.org",
-      async query(q, langs) {
+      async query(qObj, langs) {
         const API = "https://api.openalex.org/works";
         const filter = [`publication_year:${FROM}-${NOW}`, "type:article|book-chapter|book|review|dissertation"];
         if (langs.length) filter.push("language:" + langs.join("|"));
-        const base = { search: q, filter: filter.join(","), mailto: CONTACT };
+        const base = { search: qObj.bool, filter: filter.join(","), mailto: CONTACT };
         const get = p => fetchJson(API + "?" + new URLSearchParams(p));
         const [y, a, i, s, w] = await Promise.all([
           get({ ...base, group_by: "publication_year" }),
@@ -60,9 +87,9 @@
     crossref: {
       name: "Crossref",
       url: "https://www.crossref.org",
-      async query(q) {
+      async query(qObj) {
         const params = new URLSearchParams({
-          query: q,
+          query: qObj.crossref,
           rows: "15",
           sort: "is-referenced-by-count",
           order: "desc",
@@ -99,9 +126,9 @@
     datacite: {
       name: "DataCite",
       url: "https://datacite.org",
-      async query(q) {
+      async query(qObj) {
         const params = new URLSearchParams({
-          query: `${q} AND publicationYear:[${FROM} TO ${NOW}]`,
+          query: `(${qObj.bool}) AND publicationYear:[${FROM} TO ${NOW}]`,
           "page[size]": "15",
           sort: "-citation-count"
         });
@@ -130,9 +157,9 @@
     europepmc: {
       name: "Europe PMC",
       url: "https://europepmc.org",
-      async query(q, langs) {
+      async query(qObj, langs) {
         const LANG_MAP = { es: "spa", en: "eng", pt: "por" };
-        let fullQ = `(${q}) AND PUB_YEAR:[${FROM} TO ${NOW}]`;
+        let fullQ = `(${qObj.bool}) AND PUB_YEAR:[${FROM} TO ${NOW}]`;
         if (langs.length) fullQ += " AND (" + langs.map(l => `LANG:${LANG_MAP[l] || l}`).join(" OR ") + ")";
         const params = new URLSearchParams({
           query: fullQ,
@@ -370,6 +397,36 @@
     }
   }
 
+  // Inicializar Librería local y selector de modo de búsqueda
+  if (window.InvestigaLabTools) {
+    window.InvestigaLabTools.Library.render();
+  }
+  const libPanel = document.getElementById("tend-lib-panel");
+  const libToggle = document.getElementById("tend-lib-toggle");
+  if (libToggle && libPanel) {
+    libToggle.addEventListener("click", () => {
+      const open = libPanel.hidden;
+      libPanel.hidden = !open;
+      libToggle.setAttribute("aria-expanded", String(open));
+      if (open && window.InvestigaLabTools) window.InvestigaLabTools.Library.render();
+    });
+  }
+
+  const modeHint = document.getElementById("tend-mode-hint");
+  form.querySelectorAll('input[name="qmode"]').forEach(r => {
+    r.addEventListener("change", () => {
+      const isBool = r.value === "boolean";
+      form.q.placeholder = isBool
+        ? 'Ej. ("memoria histórica" OR "historical memory") AND fotografía NOT turismo'
+        : "Por ejemplo: ¿cómo se usa la fotografía en la memoria histórica?";
+      if (modeHint) {
+        modeHint.textContent = isBool
+          ? 'Usa AND, OR, NOT, paréntesis y "frases exactas"'
+          : "Pregunta libre (ej. ¿cómo se usa la fotografía en memoria histórica?)";
+      }
+    });
+  });
+
   // Botón "Todas" en selector de fuentes
   const allBtn = document.getElementById("tend-todas");
   if (allBtn) {
@@ -382,8 +439,11 @@
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const q = form.q.value.trim();
-    if (q.length < 3) { status.textContent = "Escribe un tema de al menos tres letras."; return; }
+    const qRaw = form.q.value.trim();
+    if (qRaw.length < 3) { status.textContent = "Escribe un tema de al menos tres letras."; return; }
+    const mode = form.querySelector('input[name="qmode"]:checked')?.value || "natural";
+    const qObj = prepareQueries(qRaw, mode);
+    const q = qObj.display;
     const selectedSrc = [...form.querySelectorAll('input[name="src"]:checked')].map(c => c.value);
     if (!selectedSrc.length) { status.textContent = "Elige al menos una base bibliográfica abierta."; return; }
 
@@ -396,7 +456,7 @@
     form.querySelector('button[type="submit"]').disabled = true;
 
     try {
-      const settled = await Promise.allSettled(selectedSrc.map(id => SOURCES[id].query(q, langs)));
+      const settled = await Promise.allSettled(selectedSrc.map(id => SOURCES[id].query(qObj, langs)));
       const ok = settled.filter(r => r.status === "fulfilled").map(r => r.value);
       const failed = selectedSrc.filter((_, idx) => settled[idx].status === "rejected").map(id => SOURCES[id].name);
 
@@ -459,8 +519,9 @@
       if (langs.length && ok.some(r => r.id === "crossref" || r.id === "datacite")) noteExtras.push("El filtro de idioma aplica a OpenAlex y Europe PMC; Crossref y DataCite devuelven resultados multilingües.");
 
       out.innerHTML = `
-        <div class="tend-summary"><span class="tend-badge ${t.cls}">${t.label}</span><p><b>${fmt(total)}</b> publicaciones sobre “${esc(q)}” entre ${FROM} y ${NOW}${enLenguas} en <b>${esc(state.sourceNames.join(" + "))}</b>. ${t.txt}</p></div>
+        <div class="tend-summary"><span class="tend-badge ${t.cls}">${t.label}</span><p><b>${fmt(total)}</b> publicaciones sobre “${esc(q)}” entre ${FROM} y ${NOW}${enLenguas} en <b>${esc(state.sourceNames.join(" + "))}</b>. ${t.txt}${qObj.interpreted ? ` <span class="tend-meta">(Términos consultados: ${esc(qObj.bool)})</span>` : ""}</p></div>
         <div class="tend-actions" role="group" aria-label="Exportar e integrar resultados">
+          <button type="button" class="tend-act-btn" id="act-graph">Grafo de citas</button>
           <button type="button" class="tend-act-btn" id="act-csv">Descargar CSV</button>
           <button type="button" class="tend-act-btn" id="act-xlsx">Descargar Excel (.xlsx)</button>
           <a class="tend-act-btn" id="act-mail" href="mailto:?subject=${encodeURIComponent("Tendencia: " + q)}&body=${mailBody}">Enviar resumen por correo</a>
@@ -481,13 +542,31 @@
         </div>
         <div class="tend-chart">${chart(years)}<p class="tend-note">La última barra (${NOW}) es el año en curso y todavía está incompleta.</p></div>
         <div class="tend-grid">${list("Autores con más publicaciones", authors)}${list("Instituciones", institutions)}${list("Revistas y fuentes", venues)}</div>
-        <div class="tend-list tend-works"><h4>Publicaciones más citadas (${works.length} recuperadas, deduplicadas por DOI)</h4><ol>${topWorks.map(r => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="tend-meta">${r.year || "s. f."} · ${fmt(r.citations)} citas</span>${r.sources.map(s => `<span class="tend-source-tag">${esc(s)}</span>`).join("")}</li>`).join("")}</ol></div>
+        <div class="tend-list tend-works"><h4>Publicaciones más citadas (${works.length} recuperadas, deduplicadas por DOI)</h4><ol>${topWorks.map((r, idx) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="tend-meta">${r.year || "s. f."} · ${fmt(r.citations)} citas</span>${r.sources.map(s => `<span class="tend-source-tag">${esc(s)}</span>`).join("")}<span class="tend-work-acts"><button type="button" class="tend-mini-btn act-save-w" data-idx="${idx}">+ Guardar</button><button type="button" class="tend-mini-btn act-graph-w" data-idx="${idx}">Grafo</button></span></li>`).join("")}</ol></div>
         <p class="tend-note">Datos abiertos consultados en ${ok.map(r => `<a href="${SOURCES[r.id].url}" target="_blank" rel="noopener">${r.name}</a>`).join(", ")}. ${noteExtras.join(" ")} Para un análisis bibliométrico completo, mira el <a href="cursos/bibliometrix/">curso de Bibliometrix</a>.</p>`;
 
       out.hidden = false;
       status.textContent = "";
 
       const actStatus = document.getElementById("tend-act-status");
+      document.getElementById("act-graph")?.addEventListener("click", () => {
+        if (topWorks[0] && window.InvestigaLabTools) window.InvestigaLabTools.Graph.open(topWorks[0]);
+      });
+      out.querySelectorAll(".act-save-w").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const w = topWorks[Number(btn.dataset.idx)];
+          if (w && window.InvestigaLabTools) {
+            const added = window.InvestigaLabTools.Library.addItem(w);
+            actStatus.textContent = added ? `Guardado en Mi Librería: "${w.title.slice(0, 50)}…"` : "Ese texto ya está en tu colección activa.";
+          }
+        });
+      });
+      out.querySelectorAll(".act-graph-w").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const w = topWorks[Number(btn.dataset.idx)];
+          if (w && window.InvestigaLabTools) window.InvestigaLabTools.Graph.open(w);
+        });
+      });
       document.getElementById("act-csv").addEventListener("click", () => {
         exportCSV(state);
         actStatus.textContent = `CSV descargado (${works.length} referencias).`;

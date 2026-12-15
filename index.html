@@ -121,13 +121,21 @@
           <p class="gancho-desc">Escribe tu tema de investigación y mira cuántas publicaciones tiene por año, si crece o decae, quiénes investigan sobre él y cuáles son los textos más citados. Sirve para justificar la pertinencia del tema y para empezar tu revisión de literatura.</p>
         </div>
         <form id="tend-form" class="tend-form" role="search">
-          <label for="tend-q" class="sr-only">Tema de investigación</label>
+          <div class="tend-mode" role="radiogroup" aria-label="Modo de búsqueda">
+            <label class="tend-mode-opt"><input type="radio" name="qmode" value="natural" checked> Lenguaje natural</label>
+            <label class="tend-mode-opt"><input type="radio" name="qmode" value="boolean"> Ecuación booleana</label>
+            <span class="tend-mode-hint" id="tend-mode-hint">Pregunta libre (ej. ¿cómo se usa la fotografía en memoria histórica?)</span>
+          </div>
+          <label for="tend-q" class="sr-only">Tema o ecuación de búsqueda</label>
           <input id="tend-q" name="q" type="search" placeholder="Por ejemplo: memoria histórica y fotografía" autocomplete="off" required>
           <button class="btn btn-primary" type="submit">Ver tendencia</button>
           <fieldset class="tend-langs"><legend>Publicaciones en</legend><label class="tend-check"><input type="checkbox" name="lang" value="es"> Español</label><label class="tend-check"><input type="checkbox" name="lang" value="en"> Inglés</label><label class="tend-check"><input type="checkbox" name="lang" value="pt"> Portugués</label></fieldset>
           <fieldset class="tend-sources"><legend>Bases abiertas</legend><label class="tend-check"><input type="checkbox" name="src" value="openalex" checked> OpenAlex</label><label class="tend-check"><input type="checkbox" name="src" value="crossref"> Crossref</label><label class="tend-check"><input type="checkbox" name="src" value="datacite"> DataCite</label><label class="tend-check"><input type="checkbox" name="src" value="europepmc"> Europe PMC</label><button class="tend-link tend-all" type="button" id="tend-todas">Todas</button></fieldset>
           <button class="tend-link" type="button" id="tend-ejemplo">Probar con un ejemplo</button>
+          <button class="tend-link" type="button" id="tend-lib-toggle" aria-expanded="false">Mi Librería (<span id="tend-lib-count">0</span>)</button>
         </form>
+        <div id="tend-lib-panel" class="tend-lib-panel" hidden></div>
+        <div id="tend-graph-wrap" class="tend-graph-wrap" hidden></div>
         <p class="tend-aviso">Tu búsqueda se consulta directamente desde tu navegador en bases bibliográficas abiertas (OpenAlex, Crossref, DataCite o Europe PMC). No escribas datos personales. <a href="privacidad/#cookies">Más sobre privacidad</a></p>
         <p id="tend-status" class="tend-status" role="status" aria-live="polite"></p>
         <div id="tend-out" class="tend-out" hidden></div>
@@ -278,6 +286,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/tendencias.js?v=20261214a" defer></script>
+  <script src="assets/grafo-libreria.js?v=20261214a" defer></script>
+  <script src="assets/tendencias.js?v=20261214b" defer></script>
 </body>
 </html>
