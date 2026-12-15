@@ -779,7 +779,7 @@ html { scroll-padding-top: 76px; }
 .tend-sources { flex: 1 1 100%; }
 .tend-langs legend, .tend-sources legend { float: left; margin-right: 6px; font-weight: 600; color: inherit; padding: 0; }
 .tend-langs .tend-check, .tend-sources .tend-check { min-height: 44px; }
-.tend-all { font-size: 14px; }
+.tend-all { font-size: 14px; min-height: 44px; min-width: 44px; padding: 0 10px; }
 
 /* Barra de exportaciones e integraciones del buscador */
 .tend-actions { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding-top: 4px; }
@@ -796,31 +796,32 @@ html { scroll-padding-top: 76px; }
 
 /* Modo de búsqueda (Lenguaje natural / Ecuación booleana) */
 .tend-mode { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font: 400 14px/1.3 var(--sans); }
-.tend-mode-opt { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+.tend-mode-opt { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; min-height: 44px; }
 .tend-mode-hint { color: var(--muted); font-size: 13px; }
-.tend-work-acts { display: inline-flex; gap: 8px; margin-left: 8px; vertical-align: baseline; }
-.tend-mini-btn { font: 600 12px/1.2 var(--sans); padding: 3px 8px; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; }
+.tend-work-acts { display: inline-flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0 8px; vertical-align: baseline; }
+.tend-mini-btn { font: 600 12px/1.2 var(--sans); padding: 7px 12px; min-height: 36px; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; }
 .tend-mini-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 
 /* Mi Librería local por correo */
 .tend-lib-panel { grid-column: 2; border: 1px solid var(--ink); background: var(--surface); padding: 16px 18px; margin-top: 14px; display: grid; gap: 12px; scroll-margin-top: 84px; }
 .tend-lib-panel[hidden] { display: none; }
-@media (max-width: 860px) { .tend-lib-panel, .tend-graph-wrap { grid-column: 1; } }
 .lib-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
 .lib-head h4 { margin: 0; font-size: 17px; font-family: var(--sans); }
-.lib-email-form { display: flex; gap: 8px; align-items: center; }
-.lib-email-form input { font: 400 14px var(--sans); padding: 7px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); min-width: 190px; }
+.lib-email-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lib-email-form input { font: 400 14px var(--sans); padding: 7px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); min-width: 190px; min-height: 40px; }
 .lib-cols { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.lib-col-btn { font: 600 13px var(--sans); padding: 5px 11px; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; }
+.lib-col-btn { font: 600 13px var(--sans); padding: 8px 12px; min-height: 44px; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer; }
 .lib-col-btn.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .lib-list { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; }
-.lib-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); }
+.lib-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+.lib-item > div:first-child { min-width: 0; flex: 1 1 200px; overflow-wrap: anywhere; }
 .lib-item-acts { display: flex; gap: 8px; align-items: center; flex: none; }
 .lib-foot { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
 
 /* Grafo de citas interactivo estilo Consensus */
 .tend-graph-wrap { grid-column: 2; margin-top: 16px; border: 1px solid var(--ink); background: var(--surface); scroll-margin-top: 84px; }
 .tend-graph-wrap[hidden] { display: none; }
+@media (max-width: 860px) { .tend-lib-panel, .tend-graph-wrap { grid-column: 1; } }
 .graph-loading { padding: 24px; font: 400 15px var(--sans); color: var(--muted); }
 .graph-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-family: var(--sans); }
 .graph-controls { display: flex; align-items: center; gap: 12px; font-size: 13px; }
@@ -853,7 +854,7 @@ html { scroll-padding-top: 76px; }
 .hero-foto { margin: 0; }
 .hero-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; filter: grayscale(100%) contrast(1.06); background: #030303; }
 .hero-foto figcaption { font: 400 14px/1.4 var(--sans); color: #55585E; letter-spacing: .01em; margin-top: 10px; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-foto img { max-height: 440px; } }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-copy .hero-lead { max-width: none; } .hero-foto img { max-height: 440px; } }
 
 /* Banda carmesí de cifras a sangre completa */
 .cifras { background: var(--carmesi) !important; color: #FFFFFF !important; border: 0 !important; padding: clamp(44px, 6vw, 72px) 0 !important; }
@@ -873,7 +874,7 @@ html { scroll-padding-top: 76px; }
 .footer-meta strong { color: #FFFFFF; }
 .footer-meta a, .footer-links a { color: #FFFFFF !important; }
 .footer-meta a:hover, .footer-links a:hover { color: #C4C6C9 !important; }
-.footer-visits { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); font: 400 13px/1.4 var(--sans); color: #9DA1A7; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.footer-visits { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); font: 400 13px/1.4 var(--sans); color: #C4C6C9; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
 
 /* ===== Rediseño 2026-12: dirección A "Monografía" con color (Instrument Serif + Newsreader + Public Sans; bloques de color de elverchaparro.com) ===== */

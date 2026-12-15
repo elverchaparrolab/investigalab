@@ -10,6 +10,7 @@
   const CONTACT = "investigium.lab@gmail.com";
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const stripTags = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const fmt = n => Number(n || 0).toLocaleString("es-CO");
   const slug = s => String(s || "tema").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "tema";
   const normDoi = d => String(d || "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim().toLowerCase();
@@ -43,10 +44,16 @@
   }
 
   async function fetchJson(url) {
-    const r = await fetch(url);
-    if (r.status === 429) throw new Error("cupo");
-    if (!r.ok) throw new Error("red");
-    return r.json();
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (r.status === 429) throw new Error("cupo");
+      if (!r.ok) throw new Error("red");
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   // --- Adaptadores por fuente abierta ---
@@ -110,7 +117,7 @@
           const doi = normDoi(r.DOI);
           return {
             source: "Crossref",
-            title: (Array.isArray(r.title) ? r.title[0] : r.title) || "Sin título",
+            title: stripTags(Array.isArray(r.title) ? r.title[0] : r.title) || "Sin título",
             authors,
             year: yr,
             citations: r["is-referenced-by-count"] || 0,
@@ -178,7 +185,7 @@
           const url = doi ? `https://doi.org/${doi}` : (r.pmcid ? `https://europepmc.org/article/PMC/${r.pmcid.replace(/^PMC/i, "")}` : (r.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/` : ""));
           return {
             source: "Europe PMC",
-            title: r.title || "Sin título",
+            title: stripTags(r.title) || "Sin título",
             authors: r.authorString ? r.authorString.split(/,\s*/) : [],
             year: Number(r.pubYear) || "",
             citations: r.citedByCount || 0,
