@@ -844,6 +844,37 @@ html { scroll-padding-top: 76px; }
 .graph-detail-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
 .graph-detail-acts select { font: 600 13px var(--sans); padding: 6px 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
 
+/* ===== Ajuste editorial inspirado en elverchaparro.com (2026-12) ===== */
+:root { --carmesi: #B0121B; }
+.hero h1 .clave { color: var(--carmesi); font-style: italic; font-weight: 700; }
+.hero-portada { background: #FFFFFF; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.hero-copy .hero-lead { max-width: 44ch; }
+.hero-foto { margin: 0; }
+.hero-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; filter: grayscale(100%) contrast(1.06); background: #030303; }
+.hero-foto figcaption { font: 400 14px/1.4 var(--sans); color: #55585E; letter-spacing: .01em; margin-top: 10px; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-foto img { max-height: 440px; } }
+
+/* Banda carmesí de cifras a sangre completa */
+.cifras { background: var(--carmesi) !important; color: #FFFFFF !important; border: 0 !important; padding: clamp(44px, 6vw, 72px) 0 !important; }
+.cifras li b { color: #FFFFFF !important; font-family: var(--display) !important; font-weight: 500 !important; }
+.cifras li span { color: rgba(255, 255, 255, .9) !important; }
+
+/* Banda fotográfica intermedia a sangre completa */
+.banda-foto { background: #17181A; color: #C4C6C9; padding: 0; border: 0; }
+.banda-foto figure { margin: 0; }
+.banda-foto img { width: 100%; height: clamp(280px, 40vw, 520px); object-fit: cover; display: block; filter: grayscale(100%) contrast(1.05); }
+.banda-foto figcaption { font: 400 14px/1.4 var(--sans); color: #C4C6C9; letter-spacing: .02em; padding-top: 14px; padding-bottom: 18px; }
+
+/* Footer oscuro (#17181A) y contador de visitas discreto */
+.footer { background: #17181A !important; color: #C4C6C9 !important; border-top: 0 !important; padding: clamp(56px, 7vw, 92px) 0 clamp(36px, 5vw, 56px) !important; }
+.footer-brand img { filter: brightness(0) invert(1); }
+.footer-meta { color: #C4C6C9 !important; }
+.footer-meta strong { color: #FFFFFF; }
+.footer-meta a, .footer-links a { color: #FFFFFF !important; }
+.footer-meta a:hover, .footer-links a:hover { color: #C4C6C9 !important; }
+.footer-visits { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); font: 400 13px/1.4 var(--sans); color: #9DA1A7; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+
 
 /* ===== Rediseño 2026-12: dirección A "Monografía" con color (Instrument Serif + Newsreader + Public Sans; bloques de color de elverchaparro.com) ===== */
 :root { --serif: "Newsreader", Georgia, serif; --display: "Instrument Serif", Georgia, serif; --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --margen: 200px; --hueco: 48px; --medida: 34em; --placeholder: #6B6E75; --accent-dark: #7A211C; }

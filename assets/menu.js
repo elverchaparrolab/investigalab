@@ -68,3 +68,37 @@
   app.src = yo.replace(/menu\.js(\?.*)?$/, "app-movil.js?v=20261209d");
   document.body.appendChild(app);
 })();
+
+/* Contador discreto de visitas al final del footer */
+(function () {
+  var grid = document.querySelector(".footer .footer-grid");
+  if (!grid || document.getElementById("footer-visits")) return;
+  var p = document.createElement("p");
+  p.id = "footer-visits";
+  p.className = "footer-visits";
+  p.textContent = "Visitas · …";
+  grid.appendChild(p);
+
+  var counted = sessionStorage.getItem("il_visit_counted");
+  var endpoint = counted
+    ? "https://api.counterapi.dev/v1/investigalab/visitas/"
+    : "https://api.counterapi.dev/v1/investigalab/visitas/up";
+
+  fetch(endpoint)
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (d) {
+      if (!counted) sessionStorage.setItem("il_visit_counted", "1");
+      var n = Number(d && (d.count ?? d.value));
+      if (n > 0) {
+        localStorage.setItem("il_visits_cache", String(n));
+        p.textContent = "Visitas · " + n.toLocaleString("es-CO");
+      } else {
+        return Promise.reject();
+      }
+    })
+    .catch(function () {
+      var local = Number(localStorage.getItem("il_visits_cache") || 0);
+      if (!counted) { local += 1; localStorage.setItem("il_visits_cache", String(local)); sessionStorage.setItem("il_visit_counted", "1"); }
+      p.textContent = "Visitas · " + Math.max(1, local).toLocaleString("es-CO");
+    });
+})();
