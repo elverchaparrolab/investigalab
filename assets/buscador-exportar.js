@@ -1,8 +1,15 @@
 // Descargas (CSV, Excel, RIS, BibTeX) y envío a Zotero. La clave de Zotero va directo a api.zotero.org y solo vive en esta página mientras está abierta.
 window.BuscadorExportar = (function () {
-  const COLS = ["Título", "Autores", "Año", "Publicación", "Citas", "DOI", "Enlace", "Fuentes", "Resumen"];
-  const fila = w => [w.title, w.authors.join("; "), w.year || "", w.venue || "", w.citations ?? "", w.doi || "", w.url || "", w.fuentes.join("; "), w.abstract || ""];
-  const repo = w => /^Repositorio/.test(w.venue || "");
+  const COLS = ["Título", "Autores", "Año", "Publicación", "Citas", "DOI", "Enlace", "Tipo", "Idioma", "Fuentes", "Resumen"];
+  const fila = w => [w.title, w.authors.join("; "), w.year || "", w.venue || "", w.citations ?? "", w.doi || "", w.url || "", w.tipoN || "", w.idiomaN || "", w.fuentes.join("; "), w.abstract || ""];
+  // Tipo de documento → [RIS, BibTeX, campo BibTeX de la publicación, Zotero, campo Zotero de la publicación]
+  const CLASE = {
+    articulo: ["JOUR", "article", "journal", "journalArticle", "publicationTitle"], revision: ["JOUR", "article", "journal", "journalArticle", "publicationTitle"], resena: ["JOUR", "article", "journal", "journalArticle", "publicationTitle"],
+    preprint: ["UNPB", "misc", "howpublished", "preprint", "repository"], libro: ["BOOK", "book", "publisher", "book", "publisher"], capitulo: ["CHAP", "incollection", "booktitle", "bookSection", "bookTitle"],
+    tesis: ["THES", "phdthesis", "school", "thesis", "university"], ponencia: ["CPAPER", "inproceedings", "booktitle", "conferencePaper", "proceedingsTitle"], informe: ["RPRT", "techreport", "institution", "report", "institution"],
+    datos: ["DATA", "misc", "howpublished", "dataset", "repository"], otros: ["GEN", "misc", "howpublished", "document", "publisher"]
+  };
+  const clase = w => CLASE[w.tipo] || CLASE.otros;
   function bajar(nombre, datos, tipo) {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([datos], { type: tipo }));
     a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -13,15 +20,15 @@ window.BuscadorExportar = (function () {
   }
   const una = s => String(s || "").replace(/\s+/g, " ").trim();
   function ris(ws) {
-    return "﻿" + ws.map(w => ["TY  - " + (repo(w) ? "GEN" : "JOUR"), "TI  - " + una(w.title), ...w.authors.map(a => "AU  - " + una(a)), w.year && "PY  - " + w.year, w.venue && "T2  - " + una(w.venue), w.doi && "DO  - " + w.doi, w.url && "UR  - " + w.url, w.abstract && "AB  - " + una(w.abstract), "ER  - "].filter(Boolean).join("\r\n")).join("\r\n\r\n") + "\r\n";
+    return "﻿" + ws.map(w => ["TY  - " + clase(w)[0], "TI  - " + una(w.title), ...w.authors.map(a => "AU  - " + una(a)), w.year && "PY  - " + w.year, w.venue && "T2  - " + una(w.venue), w.doi && "DO  - " + w.doi, w.url && "UR  - " + w.url, w.abstract && "AB  - " + una(w.abstract), "ER  - "].filter(Boolean).join("\r\n")).join("\r\n\r\n") + "\r\n";
   }
   function bibtex(ws) {
     const t = s => una(s).replace(/\\/g, "\\textbackslash ").replace(/[{}]/g, "").replace(/([&%$#_])/g, "\\$1"), vistas = {};
     return ws.map(w => {
       const ape = (w.authors[0] || "anonimo"), base = (ape.includes(",") ? ape.split(",")[0] : ape.split(" ").pop()).normalize("NFD").replace(/[^A-Za-z]/g, "").toLowerCase() || "anonimo";
       let k = base + (w.year || "sf"); vistas[k] = (vistas[k] || 0) + 1; if (vistas[k] > 1) k += "_" + vistas[k];
-      const c = { title: `{${t(w.title)}}`, author: w.authors.map(t).join(" and "), year: w.year, [repo(w) ? "howpublished" : "journal"]: t(w.venue), doi: w.doi, url: w.url, abstract: t(w.abstract) };
-      return `@${repo(w) ? "misc" : "article"}{${k},\n${Object.entries(c).filter(x => x[1]).map(([a, b]) => `  ${a} = {${b}}`).join(",\n")}\n}`;
+      const c = { title: `{${t(w.title)}}`, author: w.authors.map(t).join(" and "), year: w.year, [clase(w)[2]]: t(w.venue), doi: w.doi, url: w.url, abstract: t(w.abstract) };
+      return `@${clase(w)[1]}{${k},\n${Object.entries(c).filter(x => x[1]).map(([a, b]) => `  ${a} = {${b}}`).join(",\n")}\n}`;
     }).join("\n\n") + "\n";
   }
 
@@ -50,7 +57,7 @@ window.BuscadorExportar = (function () {
       ["xl/workbook.xml", `${C}<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Resultados" sheetId="1" r:id="rId1"/></sheets></workbook>`],
       ["xl/_rels/workbook.xml.rels", `${C}<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
       ["xl/styles.xml", `${C}<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0"/><xf xfId="0" fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
-      ["xl/worksheets/sheet1.xml", `${C}<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${[60, 36, 8, 34, 8, 28, 40, 30, 90].map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("")}</cols><sheetData><row>${COLS.map(c => celda(c, 1)).join("")}</row>${ws.map(w => `<row>${fila(w).map(v => celda(v)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:I${ws.length + 1}"/></worksheet>`]
+      ["xl/worksheets/sheet1.xml", `${C}<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${[60, 36, 8, 34, 8, 28, 40, 20, 14, 30, 90].map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("")}</cols><sheetData><row>${COLS.map(c => celda(c, 1)).join("")}</row>${ws.map(w => `<row>${fila(w).map(v => celda(v)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:K${ws.length + 1}"/></worksheet>`]
     ]);
   }
 
@@ -63,10 +70,10 @@ window.BuscadorExportar = (function () {
     return { id: d.userID, nombre: d.username };
   }
   const item = w => ({
-    itemType: repo(w) ? "document" : "journalArticle", title: una(w.title),
+    itemType: clase(w)[3], title: una(w.title),
     creators: w.authors.map(a => { const [ap, no] = a.split(/,\s*/); return no ? { creatorType: "author", lastName: ap, firstName: no } : { creatorType: "author", name: a }; }),
     abstractNote: w.abstract || "", date: String(w.year || ""), DOI: w.doi || "", url: w.url || "", libraryCatalog: w.fuentes.join(", "),
-    ...(repo(w) ? { publisher: una(w.venue) } : { publicationTitle: una(w.venue) }), tags: [{ tag: "Investiga Lab" }]
+    [clase(w)[4]]: una(w.venue), tags: [{ tag: "Investiga Lab" }]
   });
   async function zoteroEnviar(clave, usuario, ws, nombre) {
     const manda = async (que, datos) => {

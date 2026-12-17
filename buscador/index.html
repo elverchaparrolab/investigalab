@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buscador de literatura académica · Investiga Lab</title>
-  <meta name="description" content="Busca literatura académica en fuentes abiertas, con filtro para América Latina. Compara resúmenes, mira qué textos comparten referencias y exporta a Zotero.">
+  <title>Explora · Buscador de literatura científica de Investiga Lab</title>
+  <meta name="description" content="Busca artículos, libros, tesis y preprints en fuentes abiertas. Filtra por año, idioma, tipo de documento y área, y exporta a Zotero, Excel o BibTeX.">
   <link rel="canonical" href="https://investigalab.com/buscador/">
   <meta name="author" content="Elver Chaparro Cardozo">
   <meta name="copyright" content="© junio de 2026, Elver Chaparro Cardozo">
@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icono-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Buscador de literatura académica · Investiga Lab">
+  <meta property="og:title" content="Explora · Buscador de literatura científica de Investiga Lab">
   <meta property="og:description" content="Busca en fuentes abiertas, compara resúmenes y exporta a Zotero.">
   <meta property="og:url" content="https://investigalab.com/buscador/">
   <meta property="og:site_name" content="Investiga Lab">
@@ -29,10 +29,10 @@
   <link rel="stylesheet" href="../styles.css?v=20261217a">
 <script src="../assets/menu.js?v=20261217a" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="4dc54185-777d-4341-b65d-beb87c32fab5" data-domains="investigalab.com"></script>
-  <link rel="stylesheet" href="../assets/buscador.css?v=20261217a">
-  <script src="../assets/buscador-exportar.js?v=20261217a" defer></script>
-  <script src="../assets/buscador-cuentas.js?v=20261217a" defer></script>
-  <script src="../assets/buscador.js?v=20261217a" defer></script>
+  <link rel="stylesheet" href="../assets/buscador.css?v=20261217d">
+  <script src="../assets/buscador-exportar.js?v=20261217d" defer></script>
+  <script src="../assets/buscador-cuentas.js?v=20261217d" defer></script>
+  <script src="../assets/buscador.js?v=20261217d" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -46,6 +46,7 @@
         <a href="../presentacion/">Presentación</a>
         <a href="../quienes-somos/">Quiénes somos</a>
         <a href="../laboratorios/">Laboratorios</a>
+        <a href="../buscador/" aria-current="page">Explora</a>
         <a href="../cajas-de-herramientas/">Cajas de herramientas</a>
         <a href="../cursos/">Cursos</a>
         <a href="../servicios/">Servicios</a>
@@ -60,19 +61,36 @@
     <section class="bus" aria-labelledby="bus-t">
       <div class="wrap">
         <button type="button" class="bus-b" id="bus-cta" hidden>Crear cuenta gratuita</button>
-        <p class="crumb"><a href="../">Inicio</a> / Buscador</p>
-        <h1 id="bus-t">Buscador de literatura académica</h1>
-        <p class="bus-intro">Consulta varias fuentes abiertas a la vez, reúne los duplicados y muestra de dónde sale cada resultado.</p>
+        <p class="crumb"><a href="../">Inicio</a> / Explora</p>
+        <h1 id="bus-t">Buscador de literatura científica de Investiga Lab</h1>
+        <p class="bus-intro">Consulta varias fuentes a la vez y une los registros repetidos. Los textos de suscripción se abren con el acceso de tu biblioteca.</p>
         <form id="bus-form" role="search">
-          <label class="sr-only" for="bus-q">Pregunta o tema</label>
-          <input id="bus-q" type="search" required autocomplete="off" placeholder="Por ejemplo: fotografía y memoria histórica en Colombia">
+          <div class="bus-campos">
+            <label for="bus-q">Palabras clave</label>
+            <input id="bus-q" type="search" autocomplete="off" maxlength="300" placeholder="Por ejemplo: fotografía, memoria histórica, Colombia">
+            <label for="bus-p">Pregunta de investigación</label>
+            <textarea id="bus-p" rows="2" maxlength="400" aria-describedby="bus-ay" placeholder="Por ejemplo: ¿cómo se usa la fotografía en los procesos de memoria histórica en Colombia?"></textarea>
+            <p id="bus-ay">Llena uno de los dos campos o ambos. La pregunta encuentra textos sobre el tema aunque usen otras palabras; las palabras clave buscan los términos que escribes.</p>
+          </div>
           <button class="btn btn-primary" type="submit">Buscar</button>
-          <fieldset><legend>Fuentes</legend><div id="bus-src"></div></fieldset>
-          <fieldset><legend>Límites</legend><div>
-            <label>Desde <input id="bus-y" type="number" min="1900" max="2100" placeholder="año"></label>
-            <label><input id="bus-lat" type="checkbox"> Solo América Latina</label>
+          <details id="bus-filtros" open>
+          <summary id="bus-fn">Filtros</summary>
+          <fieldset><legend>Periodo</legend><div>
+            <label>Desde <select id="bus-d"></select></label>
+            <label>Hasta <select id="bus-h"></select></label>
+            <button type="button" class="bus-l" data-ult="5">Últimos 5 años</button>
+            <button type="button" class="bus-l" data-ult="10">Últimos 10 años</button>
+          </div></fieldset>
+          <fieldset><legend>Idioma</legend><div id="bus-id"></div></fieldset>
+          <fieldset><legend>Tipo</legend><div id="bus-tip"></div></fieldset>
+          <fieldset><legend>Área</legend><details class="bus-areas"><summary id="bus-an">Todas las áreas</summary><div id="bus-area"></div></details></fieldset>
+          <fieldset><legend>Más filtros</legend><div>
+            <label><input id="bus-lat" type="checkbox"> Instituciones o revistas de América Latina</label>
             <label><input id="bus-oa" type="checkbox"> Solo acceso abierto</label>
           </div></fieldset>
+          <fieldset><legend>Fuentes</legend><div id="bus-src"></div></fieldset>
+          <button type="button" class="bus-l" id="bus-limpiar" hidden>Quitar filtros</button>
+          </details>
         </form>
         <p id="bus-st" role="status" aria-live="polite"></p>
         <div id="bus-panel" hidden>
@@ -80,28 +98,41 @@
             <div role="group" aria-label="Vista" id="bus-vistas">
               <button type="button" data-v="lista" aria-pressed="true">Lista</button>
               <button type="button" data-v="tabla" aria-pressed="false">Tabla comparativa</button>
-              <button type="button" data-v="mapa" aria-pressed="false">Mapa de afinidad</button>
+              <button type="button" data-v="mapa" aria-pressed="false">Mapa de referencias</button>
             </div>
             <div class="bus-acc">
               <label>Ordenar <select id="bus-ord"><option value="score">Relevancia</option><option value="year">Más recientes</option><option value="citations">Más citados</option></select></label>
-              <button type="button" id="bus-res" hidden>Resumir con citas</button>
-              <label>Descargar <select id="bus-bajar"><option value="">Elegir formato</option><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option><option value="ris">Zotero, Mendeley, EndNote (.ris)</option><option value="bib">BibTeX (.bib)</option></select></label>
+              <button type="button" id="bus-res" hidden>Resumir con IA y citas</button>
+              <label>Formato <select id="bus-bajar"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option><option value="ris">Zotero, Mendeley, EndNote (.ris)</option><option value="bib">BibTeX (.bib)</option></select></label>
+              <button type="button" id="bus-baja">Descargar</button>
               <button type="button" id="bus-guardar" hidden>Guardar búsqueda</button>
-              <button type="button" id="bus-zot">Enviar a Zotero</button>
+              <button type="button" id="bus-zot" aria-expanded="false" aria-controls="bus-zotero">Enviar a Zotero</button>
             </div>
           </div>
           <form id="bus-zotero" hidden>
-            <label for="bus-zk">Clave de Zotero</label>
+            <label for="bus-zk">Clave de API de Zotero (no es tu contraseña)</label>
             <input id="bus-zk" type="password" autocomplete="off" required>
             <button type="submit" class="bus-b">Guardar en mi Zotero</button>
             <p class="bus-nota"><a href="https://www.zotero.org/settings/keys/new?name=Investiga%20Lab&amp;library_access=1&amp;write_access=1" target="_blank" rel="noopener noreferrer">Crea tu clave en Zotero</a> con permiso de escritura. Va directo de tu navegador a Zotero; Investiga Lab no la recibe ni la guarda.</p>
           </form>
           <p id="bus-aviso" role="status"></p>
           <div id="bus-ia" aria-live="polite" hidden></div>
+          <details class="bus-como"><summary>Cómo se hizo esta búsqueda</summary><div id="bus-como"></div></details>
+          <details class="bus-como"><summary>Repetir esta búsqueda en Scopus, Web of Science y otras bases</summary><div id="bus-bases"></div></details>
           <div id="bus-out"></div>
           <p><button type="button" class="bus-b" id="bus-mas" hidden>Traer más resultados</button></p>
         </div>
-        <p class="bus-nota">Tu búsqueda va a las fuentes que elijas; no escribas datos personales. Investiga Lab no la guarda. <a href="../privacidad/">Privacidad y datos</a></p>
+        <p class="bus-nota">Tu búsqueda va de tu navegador a las fuentes que elijas, que reciben también tu dirección IP. Investiga Lab no la guarda. No escribas datos personales. Los títulos y resúmenes son de sus autores y editoriales. <a href="../privacidad/#cookies">Privacidad y cookies</a> · <a href="../terminos/#explora">Condiciones de uso</a></p>
+        <dialog id="bus-bib" class="bus-cuenta" aria-labelledby="bus-bt"><form method="dialog">
+          <h2 id="bus-bt">Tu biblioteca</h2>
+          <p>Pega la dirección de acceso remoto de tu biblioteca. Suele aparecer en su página como “acceso remoto”, “acceso desde fuera del campus” o “proxy”. También sirve un enlace a cualquier artículo copiado desde allí.</p>
+          <label for="bus-pre">Dirección de acceso remoto</label>
+          <input id="bus-pre" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://login.biblioteca.edu.co/login?url=">
+          <p>Tu usuario y contraseña los escribes en la página de tu universidad, nunca aquí. Esta dirección queda solo en tu navegador; para borrarla, deja el campo vacío y guarda.</p>
+          <p>Si tu biblioteca no usa este sistema, entra primero a su página y luego abre el texto, o busca el título en Google Académico.</p>
+          <p class="cta-m" id="bus-bm" role="alert"></p>
+          <p class="cta-b"><button class="btn btn-primary" value="guardar">Guardar</button> <button class="cta-l" value="cerrar" formnovalidate>Cancelar</button></p>
+        </form></dialog>
       </div>
     </section>
   </main>
@@ -110,11 +141,12 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <img src="../assets/identidad/01-investiga-lab-color.svg" alt="Investiga Lab · Investigación cualitativa · Formación">
-        <p class="footer-meta">© junio de 2026, Elver Chaparro Cardozo. Responsable del sitio y del tratamiento de datos. Textos y materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Código bajo licencia <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.</p>
+        <p class="footer-meta">© junio de 2026, Elver Chaparro Cardozo. Responsable del sitio y del tratamiento de datos. Los resultados de Explora pertenecen a sus autores y fuentes. Textos y materiales propios bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Código bajo licencia <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a>.</p>
         <p class="footer-meta">Investiga Lab™ es una marca de Elver Chaparro Cardozo. La marca, el logo, la identidad visual y las fotografías de personas no se incluyen en esas licencias. ATLAS.ti, ELAN, Bibliometrix y R son marcas de sus respectivos titulares, sin afiliación con Investiga Lab.</p>
+        <p class="footer-meta">Aplicación desarrollada por <a href="https://elverchaparro.com/">elverchaparro.com</a>. Octubre 2026.</p>
       </div>
       <div class="footer-links">
-        <a href="../privacidad/">Privacidad y datos</a>
+        <a href="../privacidad/">Privacidad, cookies y datos</a>
         <a href="../terminos/">Términos y aviso legal</a>
         <a href="../">Inicio</a>
         <a href="https://elverchaparro.com/">elverchaparro.com</a>
