@@ -67,7 +67,7 @@
         <button type="button" class="bus-b" id="bus-cta" hidden>Crear cuenta gratuita</button>
         <p class="crumb"><a href="../">Inicio</a> / Buscador académico</p>
         <h1 id="bus-t">Buscador académico gratuito de Investiga Lab</h1>
-        <p class="bus-intro">Busca artículos, tesis y preprints en fuentes abiertas. Sin cuenta, sin suscripción: entras, buscas y listo. Los textos de suscripción se abren con el acceso de tu biblioteca.</p>
+        <p class="bus-intro">Busca artículos, tesis y preprints en fuentes abiertas para tu estado del arte o tu revisión sistemática. Sin cuenta, sin suscripción: entras, buscas y listo.</p>
         <form id="bus-form" role="search">
           <div class="bus-campos">
             <label for="bus-q">Palabras clave</label>
@@ -142,22 +142,30 @@
 
     <section class="bus-info" aria-labelledby="bi-t">
       <div class="wrap">
-        <h2 id="bi-t">Gratuito y sin registro</h2>
-        <p>Este buscador académico es gratuito. No necesitas cuenta ni correo, no hay suscripción y no hay límite de búsquedas propio. Muestra hasta 1000 resultados por consulta. Si una fuente alcanza su cupo de uso, te lo avisamos y las demás siguen respondiendo.</p>
+        <div class="bi-grid">
+          <div class="bi c-rojo">
+            <h2 id="bi-t">Gratuito y sin registro</h2>
+            <p>Este buscador académico es gratuito. No necesitas cuenta ni correo, no hay suscripción y no hay límite de búsquedas propio. Muestra hasta 1000 resultados por consulta. Si una fuente alcanza su cupo de uso, te lo avisamos y las demás siguen respondiendo.</p>
+          </div>
+          <div class="bi c-azul">
+            <h2>Para quién es</h2>
+            <p>Para estudiantes de maestría y doctorado que arman el estado del arte de su tesis, para quienes hacen revisiones sistemáticas y para docentes investigadores que necesitan literatura en español y en inglés sin pagar una herramienta más.</p>
+          </div>
+          <div class="bi c-verde">
+            <h2>Cómo buscar: con palabras clave o con una pregunta de investigación</h2>
+            <p>Escribe palabras clave si ya sabes los términos exactos. Escribe una pregunta de investigación si quieres encontrar textos sobre el tema aunque usen otras palabras. Puedes llenar los dos campos. Después filtra por año, idioma, tipo de documento, área, acceso abierto o instituciones y revistas de América Latina.</p>
+          </div>
+          <div class="bi c-morado">
+            <h2>Qué fuentes consulta</h2>
+            <p>Consultamos directamente OpenAlex, LA Referencia y DOAJ (Crossref, si lo activas). Incluye registros de revistas de SciELO y Redalyc, tesis de posgrado de repositorios latinoamericanos y artículos en acceso abierto. Los registros de SciELO, Redalyc y Dialnet llegan a través de esos agregadores, así que no son una búsqueda directa en cada plataforma ni cubren todo su catálogo.</p>
+          </div>
+          <div class="bi c-ocre">
+            <h2>Exporta a Zotero, Excel o BibTeX</h2>
+            <p>Descarga hasta 100 registros por vez en Excel (.xlsx), CSV, RIS (Zotero, Mendeley, EndNote) o BibTeX. También puedes enviarlos directo a tu Zotero con tu clave de API.</p>
+          </div>
+        </div>
 
-        <h2>Qué fuentes consulta</h2>
-        <p>Consultamos directamente OpenAlex, LA Referencia y DOAJ (Crossref, si lo activas). Los registros de SciELO, Redalyc y Dialnet llegan a través de esos agregadores, así que no son una búsqueda directa en cada plataforma ni cubren todo su catálogo. Incluye registros de revistas de SciELO y Redalyc, tesis de posgrado de repositorios latinoamericanos y artículos en acceso abierto.</p>
-
-        <h2>Cómo buscar: con palabras clave o con una pregunta de investigación</h2>
-        <p>Escribe palabras clave si ya sabes los términos exactos. Escribe una pregunta de investigación si quieres encontrar textos sobre el tema aunque usen otras palabras. Puedes llenar los dos campos. Después filtra por año, idioma, tipo de documento, área, acceso abierto o instituciones y revistas de América Latina.</p>
-
-        <h2>Para quién es</h2>
-        <p>Para estudiantes de maestría y doctorado que arman el estado del arte de su tesis, para quienes hacen revisiones sistemáticas y para docentes investigadores que necesitan literatura en español y en inglés sin pagar una herramienta más.</p>
-
-        <h2>Exporta a Zotero, Excel o BibTeX</h2>
-        <p>Descarga hasta 100 registros por vez en Excel (.xlsx), CSV, RIS (Zotero, Mendeley, EndNote) o BibTeX. También puedes enviarlos directo a tu Zotero con tu clave de API.</p>
-
-        <h2>Preguntas frecuentes</h2>
+        <h2 class="bi-faq-t">Preguntas frecuentes</h2>
         <div class="bus-faq">
           <details><summary>¿Es gratuito?</summary><p>Sí. No hay plan de pago ni versión de prueba: entras, buscas y listo.</p></details>
           <details><summary>¿Necesito registrarme?</summary><p>No. Buscar, filtrar y exportar no te pide cuenta ni correo.</p></details>
