@@ -247,38 +247,17 @@
     finally { ocupado = false; if (todo.length) pintar(); }
   }
 
-  // Acoplamiento bibliográfico: referencias compartidas / raíz del producto de referencias.
+  const MAPA = window.BuscadorMapa;
   function mapa() {
-    const ns = elegidos().filter(w => w.refs.length).slice(0, 24), es = [];
-    ns.forEach((a, i) => { const A = new Set(a.refs); for (let j = i + 1; j < ns.length; j++) { const c = ns[j].refs.filter(r => A.has(r)).length; if (c) es.push({ i, j, c, s: c / Math.sqrt(a.refs.length * ns[j].refs.length) }); } });
-    if (ns.length < 2) return `<p>No hay suficientes textos con referencias disponibles para dibujar el mapa.</p>`;
-    // Los textos que comparten referencias se agrupan en el centro; los demás van abajo, ordenados por año.
-    const W = 1000, deg = ns.map(() => 0); es.forEach(e => { deg[e.i]++; deg[e.j]++; });
-    const con = ns.map((_, i) => i).filter(i => deg[i]), iso = ns.map((_, i) => i).filter(i => !deg[i]).sort((a, b) => (ns[a].year || 0) - (ns[b].year || 0));
-    const COL = matchMedia("(max-width: 860px)").matches ? 4 : 7, PASO = (W - 140) / (COL - 1), Hc = con.length ? Math.min(520, 160 + con.length * 30) : 0, H = Hc + (iso.length ? 60 + Math.ceil(iso.length / COL) * 64 : 0);
-    const P = ns.map(() => ({ x: W / 2, y: Hc / 2 }));
-    con.forEach((i, k) => { const t = k * 2.4, r = 30 + 38 * Math.sqrt(k); P[i] = { x: W / 2 + r * 1.6 * Math.cos(t), y: Hc / 2 + r * Math.sin(t) }; });
-    iso.forEach((i, k) => { P[i] = { x: 70 + (k % COL) * PASO, y: Hc + 66 + Math.floor(k / COL) * 64 }; });
-    const dentro = p => { p.x = Math.min(W - 80, Math.max(80, p.x)); p.y = Math.min(Hc - 44, Math.max(30, p.y)); };
-    for (let t = 0; t < 400; t++) {
-      const calor = 14 * (1 - t / 400), d = P.map(() => ({ x: 0, y: 0 }));
-      for (let a = 0; a < con.length; a++) for (let b = a + 1; b < con.length; b++) { const i = con[a], j = con[b], x = P[i].x - P[j].x, y = P[i].y - P[j].y, f = .14 / Math.max(.2, (x / 120) ** 2 + (y / 46) ** 2); d[i].x += x * f; d[i].y += y * f; d[j].x -= x * f; d[j].y -= y * f; }
-      es.forEach(e => { const x = P[e.j].x - P[e.i].x, y = P[e.j].y - P[e.i].y, f = .02 + e.s * .2; d[e.i].x += x * f; d[e.i].y += y * f; d[e.j].x -= x * f; d[e.j].y -= y * f; });
-      con.forEach(i => { const p = P[i], m = Math.hypot(d[i].x, d[i].y) || 1, k = Math.min(calor, m) / m; p.x += d[i].x * k + (W / 2 - p.x) * .03; p.y += d[i].y * k + (Hc / 2 - p.y) * .03; dentro(p); });
-    }
-    // Se extiende el grupo a todo el cuadro antes de separar los nombres que se tocan.
-    if (con.length > 2) for (const [c, lo, hi] of [["x", 100, W - 100], ["y", 36, Hc - 50]]) { const v = con.map(i => P[i][c]), m = Math.min(...v), l = Math.max(...v) - m; if (l > 1) con.forEach(i => { P[i][c] = lo + (P[i][c] - m) / l * (hi - lo); }); }
-    for (let r = 0; r < 80; r++) for (let a = 0; a < con.length; a++) for (let b = a + 1; b < con.length; b++) {
-      const p = P[con[a]], q = P[con[b]], ox = 124 - Math.abs(p.x - q.x), oy = 50 - Math.abs(p.y - q.y);
-      if (ox > 0 && oy > 0) { if (oy < ox) { const m = (p.y <= q.y ? -1 : 1) * oy / 2; p.y += m; q.y -= m; } else { const m = (p.x <= q.x ? -1 : 1) * ox / 2; p.x += m; q.x -= m; } dentro(p); dentro(q); }
-    }
-    if (!ns.some(w => w.i === foco)) foco = ns[0].i;
-    return `<p class="bus-nota">Cada círculo es un texto. Una línea indica que comparten referencias; cuanto más gruesa, más comparten. ${ns.length} de ${elegidos().length} textos tienen referencias en OpenAlex; se dibujan hasta 24.${es.length ? "" : " Entre estos no hay referencias compartidas."}</p><div class="bus-map"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa de referencias compartidas">${es.map(e => `<line x1="${P[e.i].x.toFixed()}" y1="${P[e.i].y.toFixed()}" x2="${P[e.j].x.toFixed()}" y2="${P[e.j].y.toFixed()}" stroke-width="${(1 + e.s * 14).toFixed(1)}" opacity=".45"/>`).join("")}${iso.length && con.length ? `<line class="eje" x1="20" x2="${W - 20}" y1="${Hc + 4}" y2="${Hc + 4}"/><text class="bus-eje" x="20" y="${Hc + 28}">Sin referencias compartidas</text>` : ""}${ns.map((w, i) => `<g data-n="${w.i}" class="${w.i === foco ? "sel" : ""}" tabindex="0" role="button" aria-label="${esc(w.title)}"><circle class="toque" cx="${P[i].x.toFixed()}" cy="${P[i].y.toFixed()}" r="30"/><circle cx="${P[i].x.toFixed()}" cy="${P[i].y.toFixed()}" r="${(8 + Math.log10((w.citations || 0) + 1) * 4).toFixed(1)}" fill="${w.lat ? "#B0121B" : "#1F5FA8"}"/><text x="${P[i].x.toFixed()}" y="${(P[i].y + 30).toFixed()}" text-anchor="middle">${esc((w.authors[0] || "s. a.").split(" ").slice(-1)[0])}, ${w.year || "s. f."}</text></g>`).join("")}</svg><div class="bus-ficha" aria-live="polite">${item(todo[foco])}</div></div><p class="bus-nota">Rojo: con al menos una institución o fuente latinoamericana. Azul: las demás o sin dato.</p>`;
+    const ns = elegidos().filter(w => w.refs.length), c = $("bus-out");
+    if (ns.length < 2) { c.innerHTML = "<p>No hay suficientes textos con referencias disponibles para dibujar el mapa.</p>"; return; }
+    MAPA.montar(c, { textos: ns, foco, consulta, bajar: window.BuscadorExportar.bajar, ficha: i => { foco = i; return item(todo[i]); } });
   }
   function pintar() {
     $("bus-res").hidden = !vivo; $("bus-res").disabled = ocupado;
     $("bus-vistas").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === vista));
-    $("bus-out").innerHTML = vista === "lista" ? orden().map(item).join("") : vista === "tabla" ? tabla() : mapa();
+    MAPA.parar();
+    if (vista === "mapa") mapa(); else $("bus-out").innerHTML = vista === "lista" ? orden().map(item).join("") : tabla();
   }
 
   const CU = window.BuscadorCuentas, LIBRE = 100, CON_CUENTA = 1000;
@@ -321,7 +300,7 @@
     if (mas) nuevas.forEach(n => listas.find(l => l.k === n.k).items.push(...n.items)); else listas = nuevas;
     const viejos = { sel: new Set(todo.filter(w => sel.has(w.i)).map(llave)), celdas: new Map(todo.filter(w => celdas.has(w.i)).map(w => [llave(w), celdas.get(w.i)])) };
     todo = unir(listas).filter(w => (!o.lat || w.lat) && (!o.oa || w.oa)).sort((x, y) => y.score - x.score).slice(0, CON_CUENTA);
-    sel = new Set(); celdas = new Map(); foco = 0; consulta = q;
+    sel = new Set(); celdas = new Map(); foco = 0; MAPA.olvidar(); consulta = q;
     todo.forEach((w, i) => { const k = llave(w); w.i = i; w.rel = antes.get(k)?.rel; if (mas && viejos.sel.has(k)) sel.add(i); if (mas && viejos.celdas.has(k)) celdas.set(i, viejos.celdas.get(k)); });
     if (!mas) $("bus-ia").hidden = true;
     let ordenIA = false;
@@ -361,9 +340,6 @@
   $("bus-res").addEventListener("click", () => ia("resumen"));
   $("bus-out").addEventListener("click", e => { if (e.target.dataset.ia) ia("tabla"); });
   $("bus-out").addEventListener("change", e => { const i = e.target.dataset.i; if (i != null) e.target.checked ? sel.add(+i) : sel.delete(+i); });
-  const nodo = e => { const g = e.target.closest?.("g[data-n]"); if (g) { foco = +g.dataset.n; pintar(); $("bus-out").querySelector("g.sel")?.focus(); return true; } };
-  $("bus-out").addEventListener("click", nodo);
-  $("bus-out").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && nodo(e)) e.preventDefault(); });
   // Descargas y Zotero. El tope se aplica en el navegador: es una regla de uso, no una barrera.
   const EX = window.BuscadorExportar, tope = () => CU?.activa && CU.dentro() ? CON_CUENTA : LIBRE;
   const salida = () => elegidos().slice(0, tope()).map(w => ({ ...w, fuentes: Object.keys(w.src).map(k => FUENTES[k].n), tipoN: w.tipo ? TIPOS[w.tipo].n : "", idiomaN: lengua(w.lang) }));

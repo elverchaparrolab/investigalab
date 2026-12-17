@@ -96,5 +96,5 @@ window.BuscadorExportar = (function () {
     ris: ws => bajar("busqueda-investigalab.ris", ris(ws), "application/x-research-info-systems"),
     bib: ws => bajar("busqueda-investigalab.bib", bibtex(ws), "application/x-bibtex")
   };
-  return { descargar: (f, ws) => F[f](ws), zoteroEntrar, zoteroEnviar, _: { csv, ris, bibtex, excel, item } };
+  return { descargar: (f, ws) => F[f](ws), bajar, zoteroEntrar, zoteroEnviar, _: { csv, ris, bibtex, excel, item } };
 })();
