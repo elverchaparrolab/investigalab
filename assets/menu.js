@@ -69,36 +69,30 @@
   document.body.appendChild(app);
 })();
 
-/* Contador discreto de visitas al final del footer */
+/* Contador discreto de visitas al final del pie (servicio Abacus, una vez por sesión) */
 (function () {
-  var grid = document.querySelector(".footer .footer-grid");
-  if (!grid || document.getElementById("footer-visits")) return;
+  var host = document.querySelector(".footer .footer-grid");
+  if (!host || document.getElementById("footer-visits")) return;
   var p = document.createElement("p");
   p.id = "footer-visits";
   p.className = "footer-visits";
-  p.textContent = "Visitas · …";
-  grid.appendChild(p);
+  p.hidden = true;
+  host.appendChild(p);
 
-  var counted = sessionStorage.getItem("il_visit_counted");
-  var endpoint = counted
-    ? "https://api.counterapi.dev/v1/investigalab/visitas/"
-    : "https://api.counterapi.dev/v1/investigalab/visitas/up";
+  var enVivo = /(^|\.)investigalab\.com$/.test(location.hostname);
+  var contada = false;
+  try { contada = sessionStorage.getItem("il_visita_contada") === "1"; } catch (e) {}
+  // Solo el sitio publicado suma; en pruebas locales y recargas se consulta sin sumar.
+  var accion = enVivo && !contada ? "hit" : "get";
 
-  fetch(endpoint)
+  fetch("https://abacus.jasoncameron.dev/" + accion + "/investigalab/visitas")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (d) {
-      if (!counted) sessionStorage.setItem("il_visit_counted", "1");
-      var n = Number(d && (d.count ?? d.value));
-      if (n > 0) {
-        localStorage.setItem("il_visits_cache", String(n));
-        p.textContent = "Visitas · " + n.toLocaleString("es-CO");
-      } else {
-        return Promise.reject();
-      }
+      var n = Number(d && d.value);
+      if (!(n > 0)) return;
+      if (accion === "hit") { try { sessionStorage.setItem("il_visita_contada", "1"); } catch (e) {} }
+      p.textContent = "Visitas · " + n.toLocaleString("es-CO");
+      p.hidden = false;
     })
-    .catch(function () {
-      var local = Number(localStorage.getItem("il_visits_cache") || 0);
-      if (!counted) { local += 1; localStorage.setItem("il_visits_cache", String(local)); sessionStorage.setItem("il_visit_counted", "1"); }
-      p.textContent = "Visitas · " + Math.max(1, local).toLocaleString("es-CO");
-    });
+    .catch(function () {}); // Si el servicio falla, no se muestra un número falso.
 })();

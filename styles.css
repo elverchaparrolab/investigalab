@@ -876,7 +876,8 @@ html { scroll-padding-top: 76px; }
 .footer-meta strong { color: #FFFFFF; }
 .footer-meta a, .footer-links a { color: #FFFFFF !important; }
 .footer-meta a:hover, .footer-links a:hover { color: #C4C6C9 !important; }
-.footer-visits { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); font: 400 13px/1.4 var(--sans); color: #C4C6C9; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.footer-visits[hidden] { display: none; }
+.footer-visits { flex: 1 0 100%; max-width: none; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); font: 400 13px/1.4 var(--sans); color: #C4C6C9; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
 
 /* ===== Rediseño 2026-12: dirección A "Monografía" con color (Instrument Serif + Newsreader + Public Sans; bloques de color de elverchaparro.com) ===== */
