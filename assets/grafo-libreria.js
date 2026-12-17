@@ -314,29 +314,30 @@
     },
 
     layoutNodes() {
-      const W = 760, H = 440, cx = W / 2, cy = H / 2;
+      const hostW = document.getElementById("tend-graph-wrap")?.clientWidth || 0;
+      const wide = hostW >= 900;
+      const W = wide ? 1200 : 760, H = wide ? 600 : 440, cx = W / 2, cy = H / 2;
       const refs = this.nodes.filter(n => n.role === "cited");
       const citing = this.nodes.filter(n => n.role === "citing");
       const placed = [];
 
       const seed = this.nodes.find(n => n.role === "seed");
-      if (seed) placed.push({ ...seed, x: cx, y: cy, r: 16 });
+      if (seed) placed.push({ ...seed, x: cx, y: cy, r: wide ? 20 : 16 });
 
-      // Referencias citadas (arco izquierdo / superior)
-      refs.forEach((n, i) => {
-        const span = Math.PI * 1.15;
-        const angle = Math.PI - span / 2 + (refs.length > 1 ? (i / (refs.length - 1)) * span : span / 2);
-        const rad = 145 + (i % 2) * 42;
-        placed.push({ ...n, x: cx + Math.cos(angle) * rad * 1.3, y: cy + Math.sin(angle) * rad * 0.95, r: Math.min(14, Math.max(7, 6 + Math.log10((n.citations || 1) + 1) * 2.5)) });
+      // Formato horizontal: referencias a la izquierda (-1), artículos que citan a la derecha (+1).
+      // La altura se reparte por igual y la distancia alterna para que los rótulos no se encimen.
+      const side = (list, dir) => list.forEach((n, i) => {
+        const t = list.length > 1 ? (i / (list.length - 1)) * 2 - 1 : 0;
+        const reach = (i % 2 ? 0.62 : 0.84) - 0.22 * t * t;
+        placed.push({
+          ...n,
+          x: cx + dir * reach * cx,
+          y: cy + t * (cy - 34) - 8,
+          r: Math.min(14, Math.max(7, 6 + Math.log10((n.citations || 1) + 1) * 2.5))
+        });
       });
-
-      // Artículos que citan a la semilla (arco derecho)
-      citing.forEach((n, i) => {
-        const span = Math.PI * 1.15;
-        const angle = -span / 2 + (citing.length > 1 ? (i / (citing.length - 1)) * span : span / 2);
-        const rad = 145 + (i % 2) * 42;
-        placed.push({ ...n, x: cx + Math.cos(angle) * rad * 1.3, y: cy + Math.sin(angle) * rad * 0.95, r: Math.min(14, Math.max(7, 6 + Math.log10((n.citations || 1) + 1) * 2.5)) });
-      });
+      side(refs, -1);
+      side(citing, 1);
 
       return { W, H, placed };
     },
@@ -369,7 +370,7 @@
         const label = shortAuthorYear(n);
         return `<g class="g-node ${isSel ? "sel" : ""}" data-oid="${esc(n.openalexId)}" tabindex="0" role="button" aria-label="${esc(n.title)}">
           <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${COLORS[n.role] || COLORS.cited}" />
-          <text x="${n.x.toFixed(1)}" y="${(n.y + n.r + 13).toFixed(1)}" text-anchor="middle">${esc(label)}</text>
+          <text x="${n.x.toFixed(1)}" y="${(n.y + n.r + (W > 1000 ? 15 : 13)).toFixed(1)}" text-anchor="middle">${esc(label)}</text>
         </g>`;
       }).join("");
 
@@ -390,7 +391,7 @@
           </div>
           <div class="graph-body">
             <div class="graph-canvas">
-              <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafo interactivo de citas">
+              <svg class="${W > 1000 ? "g-wide" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafo interactivo de citas">
                 <defs>
                   <marker id="g-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C9694"/>

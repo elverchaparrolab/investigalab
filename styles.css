@@ -819,22 +819,23 @@ html { scroll-padding-top: 76px; }
 .lib-foot { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
 
 /* Grafo de citas interactivo estilo Consensus */
-.tend-graph-wrap { grid-column: 2; margin-top: 16px; border: 1px solid var(--ink); background: var(--surface); scroll-margin-top: 84px; }
+.tend-graph-wrap { grid-column: 1 / -1; width: min(1560px, 100vw - 64px); margin: 16px 0 0 50%; transform: translateX(-50%); border: 1px solid var(--ink); background: var(--surface); scroll-margin-top: 84px; }
 .tend-graph-wrap[hidden] { display: none; }
-@media (max-width: 860px) { .tend-lib-panel, .tend-graph-wrap { grid-column: 1; } }
+@media (max-width: 860px) { .tend-lib-panel { grid-column: 1; } .tend-graph-wrap { width: 100%; margin-left: 0; transform: none; } }
 .graph-loading { padding: 24px; font: 400 15px var(--sans); color: var(--muted); }
 .graph-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-family: var(--sans); }
 .graph-controls { display: flex; align-items: center; gap: 12px; font-size: 13px; }
 .graph-controls select { font: 600 13px var(--sans); padding: 4px 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); }
-.graph-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); }
+.graph-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 26%, 380px); }
 @media (max-width: 960px) { .graph-body { grid-template-columns: 1fr; } }
-.graph-canvas { padding: 10px; background: radial-gradient(#d8d4cc 1px, transparent 1px) 0 0 / 16px 16px; position: relative; }
-.graph-canvas svg { width: 100%; height: auto; display: block; max-height: 440px; }
+.graph-canvas { padding: 10px; background: radial-gradient(#d8d4cc 1px, transparent 1px) 0 0 / 16px 16px; position: relative; display: flex; flex-direction: column; }
+.graph-canvas svg { width: 100%; height: auto; display: block; margin: auto 0; }
 .g-edge { fill: none; stroke: #99A3A1; stroke-width: 1.4; opacity: .75; }
 .g-node { cursor: pointer; }
 .g-node circle { stroke: #FFFFFF; stroke-width: 2; transition: transform .15s ease; }
 .g-node.sel circle { stroke: var(--ink); stroke-width: 3; }
 .g-node text { font: 600 10.5px var(--sans); fill: var(--ink); paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; }
+.g-wide .g-node text { font-size: 14px; }
 .graph-legend { display: flex; flex-wrap: wrap; gap: 12px; font: 600 12px var(--sans); color: var(--muted); padding: 6px 4px 0; }
 .graph-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .graph-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -854,6 +855,7 @@ html { scroll-padding-top: 76px; }
 .hero-foto { margin: 0; }
 .hero-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; filter: grayscale(100%) contrast(1.06); background: #030303; }
 .hero-foto figcaption { font: 400 14px/1.4 var(--sans); color: #55585E; letter-spacing: .01em; margin-top: 10px; }
+.hero-foto figcaption em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-copy .hero-lead { max-width: none; } .hero-foto img { max-height: 440px; } }
 
 /* Banda carmesí de cifras a sangre completa */
