@@ -32,11 +32,11 @@
   <link rel="stylesheet" href="../styles.css?v=20261217a">
 <script src="../assets/menu.js?v=20261217a" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="4dc54185-777d-4341-b65d-beb87c32fab5" data-domains="investigalab.com"></script>
-  <link rel="stylesheet" href="../assets/buscador.css?v=20261218b">
-  <script src="../assets/buscador-exportar.js?v=20261218b" defer></script>
-  <script src="../assets/buscador-cuentas.js?v=20261218b" defer></script>
-  <script src="../assets/buscador-mapa.js?v=20261218b" defer></script>
-  <script src="../assets/buscador.js?v=20261218b" defer></script>
+  <link rel="stylesheet" href="../assets/buscador.css?v=20261218c">
+  <script src="../assets/buscador-exportar.js?v=20261218c" defer></script>
+  <script src="../assets/buscador-cuentas.js?v=20261218c" defer></script>
+  <script src="../assets/buscador-mapa.js?v=20261218c" defer></script>
+  <script src="../assets/buscador.js?v=20261218c" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -69,6 +69,7 @@
         <h1 id="bus-t">Buscador académico gratuito de Investiga Lab</h1>
         <p class="bus-intro">Busca artículos, tesis y preprints en fuentes abiertas para tu estado del arte o tu revisión sistemática. Sin cuenta, sin suscripción: entras, buscas y listo.</p>
         <form id="bus-form" role="search">
+          <div class="bus-izq">
           <div class="bus-campos">
             <label for="bus-q">Palabras clave</label>
             <input id="bus-q" type="search" autocomplete="off" maxlength="300" placeholder="Por ejemplo: fotografía, memoria histórica, Colombia">
@@ -77,6 +78,8 @@
             <p id="bus-ay">Llena uno de los dos campos o ambos. La pregunta encuentra textos sobre el tema aunque usen otras palabras; las palabras clave buscan los términos que escribes.</p>
           </div>
           <button class="btn btn-primary" type="submit">Buscar</button>
+          <p class="bus-nota bus-priv">Tu búsqueda va de tu navegador a las fuentes que elijas, que reciben también tu dirección IP. Investiga Lab no la guarda. No escribas datos personales. Los títulos y resúmenes son de sus autores y editoriales. <a href="../privacidad/#cookies">Privacidad y cookies</a> · <a href="../terminos/#explora">Condiciones de uso</a></p>
+          </div>
           <details id="bus-filtros" open>
           <summary id="bus-fn">Filtros</summary>
           <fieldset><legend>Periodo</legend><div>
@@ -126,7 +129,7 @@
           <div id="bus-out"></div>
           <p><button type="button" class="bus-b" id="bus-mas" hidden>Traer más resultados</button></p>
         </div>
-        <p class="bus-nota">Tu búsqueda va de tu navegador a las fuentes que elijas, que reciben también tu dirección IP. Investiga Lab no la guarda. No escribas datos personales. Los títulos y resúmenes son de sus autores y editoriales. <a href="../privacidad/#cookies">Privacidad y cookies</a> · <a href="../terminos/#explora">Condiciones de uso</a></p>
+
         <dialog id="bus-bib" class="bus-cuenta" aria-labelledby="bus-bt"><form method="dialog">
           <h2 id="bus-bt">Tu biblioteca</h2>
           <p>Pega la dirección de acceso remoto de tu biblioteca. Suele aparecer en su página como “acceso remoto”, “acceso desde fuera del campus” o “proxy”. También sirve un enlace a cualquier artículo copiado desde allí.</p>
